@@ -1,0 +1,10 @@
+.agents
+.astro
+.github
+design_system.md
+PRD.md
+Website File
+tests
+dist
+node_modules
+*.log
