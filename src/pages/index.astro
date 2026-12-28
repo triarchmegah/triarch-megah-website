@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/sections/Hero.astro';
+import ProfileKpi from '@/components/sections/ProfileKpi.astro';
+import ServicesGrid from '@/components/sections/ServicesGrid.astro';
+import PortfolioShowcase from '@/components/sections/PortfolioShowcase.astro';
+import PrismaGrid from '@/components/sections/PrismaGrid.astro';
+import Clients from '@/components/sections/Clients.astro';
+import SimulasiTeaser from '@/components/sections/SimulasiTeaser.astro';
+import CtaPenutup from '@/components/sections/CtaPenutup.astro';
+
+const projects = (await getCollection('portfolio'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((entry) => ({
+    slug: entry.id,
+    title: entry.data.title,
+    categoryLabel: entry.data.categoryLabel,
+    location: entry.data.location,
+    cover: entry.data.cover,
+    coverAlt: entry.data.coverAlt
+  }));
+---
+
+<BaseLayout
+  title="PT TriArch Megah Indonesia — Konstruksi & HVAC Terpadu"
+  description="PT TriArch Megah Indonesia — jasa konstruksi, arsitektur, desain interior, HVAC-R, dan pemeliharaan fasilitas. Berbasis di Bekasi, Jawa Barat."
+  path="/"
+  ogImage="/og/default.png"
+>
+  <Hero />
+  <ProfileKpi />
+  <ServicesGrid />
+  <PortfolioShowcase projects={projects} />
+  <PrismaGrid />
+  <Clients compact />
+  <SimulasiTeaser />
+  <CtaPenutup />
+</BaseLayout>

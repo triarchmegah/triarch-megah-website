@@ -1,0 +1,103 @@
+---
+interface Props {
+  name: 'read-1' | 'read-2' | 'read-3' | 'read-4' | 'adv-1' | 'adv-2' | 'adv-3';
+  class?: string;
+}
+
+const { name, class: className = '' } = Astro.props;
+
+const ART: Record<Props['name'], string> = {
+  'read-1': `
+    <path d="M18 94h144" />
+    <path d="M32 94v-7M48 94v-7M64 94v-7M80 94v-7M96 94v-7M112 94v-7M128 94v-7M144 94v-7" />
+    <path d="M46 76V62h88v14" stroke="#C5A059" />
+    <path d="M46 94v-8M134 94v-8" stroke="#0052CC" />
+    <path d="M90 62V34" stroke="#0052CC" />
+    <path d="M82 34h16" stroke="#0052CC" />
+    <circle cx="46" cy="62" r="3.4" fill="#C5A059" stroke="none" />
+    <circle cx="134" cy="62" r="3.4" fill="#C5A059" stroke="none" />
+    <circle cx="90" cy="62" r="6" stroke="#0052CC" />
+  `,
+  'read-2': `
+    <circle cx="62" cy="60" r="34" />
+    <path d="M62 26a34 34 0 0 1 29.4 51" stroke="#C5A059" />
+    <path d="M62 94a34 34 0 0 1-29.4-51" stroke="#0052CC" />
+    <circle cx="62" cy="60" r="17" />
+    <path d="M62 60V43" />
+    <circle cx="62" cy="60" r="3" fill="#C5A059" stroke="none" />
+    <path d="M116 38h38M116 56h28M116 74h34" />
+    <circle cx="108" cy="38" r="3.4" fill="#C5A059" stroke="none" />
+    <circle cx="108" cy="56" r="3.4" fill="#0052CC" stroke="none" />
+    <circle cx="108" cy="74" r="3.4" fill="currentColor" stroke="none" />
+  `,
+  'read-3': `
+    <path d="M52 16h48l20 20v68H52Z" />
+    <path d="M100 16v20h20" />
+    <path d="M66 54h34M66 66h34M66 78h22" />
+    <path d="M26 24v72M20 32h6M20 48h6M20 64h6M20 80h6M20 96h6" />
+    <circle cx="126" cy="86" r="17" stroke="#C5A059" />
+    <path d="m118 86 6 6 11-12" stroke="#C5A059" />
+  `,
+  'read-4': `
+    <rect x="28" y="18" width="58" height="58" rx="4" />
+    <rect x="38" y="28" width="13" height="13" stroke="#C5A059" />
+    <rect x="61" y="51" width="13" height="13" stroke="#C5A059" />
+    <path d="M41 56h7M41 62h4M63 31h8M66 37h5M38 68h7M57 28h2" />
+    <path d="M100 50h26a10 10 0 0 1 0 20h-26a10 10 0 0 1 0-20Z" stroke="#0052CC" />
+    <path d="M118 40h24a10 10 0 0 1 0 20h-24a10 10 0 0 1 0-20Z" stroke="#C5A059" />
+    <path d="M104 92h50M146 83l9 9-9 9" stroke="#0052CC" />
+  `,
+  'adv-1': `
+    <rect x="16" y="42" width="32" height="42" rx="3" />
+    <path d="M23 53h18M23 61h12M23 69h15" />
+    <path d="M48 63h22" />
+    <circle cx="90" cy="63" r="15" stroke="#C5A059" />
+    <path d="m83 63 5 5 9-10" stroke="#C5A059" />
+    <path d="M105 63h23" />
+    <rect x="130" y="42" width="34" height="42" rx="3" />
+    <path d="M137 53h20M137 61h20M137 69h13" />
+    <path d="M32 84v16h112V84" />
+  `,
+  'adv-2': `
+    <circle cx="52" cy="42" r="10" />
+    <path d="M34 86c0-13 8-22 18-22s18 9 18 22" />
+    <circle cx="128" cy="42" r="10" />
+    <path d="M110 86c0-13 8-22 18-22s18 9 18 22" />
+    <circle cx="90" cy="46" r="13" stroke="#C5A059" />
+    <path d="M78 42a12 12 0 0 1 24 0" stroke="#C5A059" />
+    <path d="M74 46h32" stroke="#C5A059" />
+    <path d="M72 94c0-14 8-24 18-24s18 10 18 24" />
+    <path d="M152 24v10M147 29h10" stroke="#0052CC" />
+  `,
+  'adv-3': `
+    <path d="M64 18 94 28v20c0 18-12 30-30 38-18-8-30-20-30-38V28l30-10Z" />
+    <path d="m52 52 8 8 16-18" stroke="#C5A059" />
+    <circle cx="130" cy="68" r="18" stroke="#0052CC" />
+    <path d="M130 56v12l8 5" stroke="#0052CC" />
+    <path d="M130 44v-5M130 97v-5M100 68h5M155 68h5" stroke="#0052CC" />
+  `
+};
+---
+
+<svg
+  class:list={['line-art', className]}
+  viewBox="0 0 180 120"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  data-line-draw
+  aria-hidden="true"
+  focusable="false"
+  set:html={ART[name]}
+/>
+
+<style>
+  .line-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+</style>

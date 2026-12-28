@@ -1,0 +1,471 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { MODE_META, OPTION_LABELS, RATES, type SimMode } from '@/data/rates';
+import { MODES } from './urlState';
+import { buildContextMessage, waLink } from '@/lib/wa';
+
+type FieldKind = 'number' | 'integer' | 'select' | 'toggle';
+
+interface Option {
+  value: string;
+  label: string;
+}
+
+interface FieldDef {
+  key: string;
+  id: string;
+  label: string;
+  kind: FieldKind;
+  value: string | number;
+  unit?: string;
+  range?: string;
+  hint?: string;
+  options?: Option[];
+  full?: boolean;
+}
+
+interface PanelDef {
+  mode: SimMode;
+  fields: FieldDef[];
+}
+
+const entries = (record: Record<string, string>): Option[] =>
+  Object.entries(record).map(([value, label]) => ({ value, label }));
+
+const PANELS: PanelDef[] = [
+  {
+    mode: 'ac',
+    fields: [
+      {
+        key: 'area',
+        id: 'ac-area',
+        label: 'Luas ruangan',
+        kind: 'number',
+        unit: 'm²',
+        range: '1–1.000 m²',
+        hint: 'Contoh awal: kamar tidur 3×3 m (9 m²).',
+        value: RATES.ac.defaults.area
+      },
+      {
+        key: 'tipe',
+        id: 'ac-tipe',
+        label: 'Tipe penggunaan',
+        kind: 'select',
+        value: RATES.ac.defaults.tipe,
+        options: entries(OPTION_LABELS.tipe),
+        hint: 'Beban dasar 700 BTU/hr/m² (residensial) atau 900 BTU/hr/m² (komersial & industri).'
+      },
+      {
+        key: 'tinggi',
+        id: 'ac-tinggi',
+        label: 'Tinggi plafon',
+        kind: 'number',
+        unit: 'm',
+        range: '2,5–6 m',
+        hint: 'Tinggi plafon acuan perhitungan adalah 3 m.',
+        value: RATES.ac.defaults.tinggi
+      },
+      {
+        key: 'penghuni',
+        id: 'ac-penghuni',
+        label: 'Jumlah penghuni',
+        kind: 'integer',
+        unit: 'orang',
+        range: '0–500 orang',
+        hint: 'Opsional. Setiap orang menambah 500 BTU/hr.',
+        value: RATES.ac.defaults.penghuni
+      },
+      {
+        key: 'watt',
+        id: 'ac-watt',
+        label: 'Beban peralatan',
+        kind: 'number',
+        unit: 'W',
+        range: '0–50.000 W',
+        hint: 'Opsional. Total daya perangkat elektronik di ruangan (3,412 BTU/hr per watt).',
+        value: RATES.ac.defaults.watt
+      },
+      {
+        key: 'matahari',
+        id: 'ac-matahari',
+        label: 'Paparan matahari',
+        kind: 'select',
+        value: RATES.ac.defaults.matahari,
+        options: entries(OPTION_LABELS.matahari),
+        hint: 'Rendah ×0,95 · Sedang ×1,00 · Tinggi ×1,10.'
+      }
+    ]
+  },
+  {
+    mode: 'rab',
+    fields: [
+      {
+        key: 'luas',
+        id: 'rab-luas',
+        label: 'Luas lantai bangunan',
+        kind: 'number',
+        unit: 'm²',
+        range: '1–50.000 m²',
+        hint: 'Total luas lantai yang akan dikerjakan.',
+        value: RATES.rab.defaults.luas
+      },
+      {
+        key: 'bangunan',
+        id: 'rab-bangunan',
+        label: 'Tipe bangunan',
+        kind: 'select',
+        value: RATES.rab.defaults.bangunan,
+        options: entries(OPTION_LABELS.bangunan),
+        hint: 'Tarif dasar per m² mengikuti tipe bangunan.'
+      },
+      {
+        key: 'jenis',
+        id: 'rab-jenis',
+        label: 'Jenis pekerjaan',
+        kind: 'select',
+        value: RATES.rab.defaults.jenis,
+        options: entries(OPTION_LABELS.jenis),
+        hint: 'Renovasi menambah faktor bongkaran & penyesuaian (×1,10).'
+      },
+      {
+        key: 'kelas',
+        id: 'rab-kelas',
+        label: 'Kelas kualitas',
+        kind: 'select',
+        value: RATES.rab.defaults.kelas,
+        options: entries(OPTION_LABELS.kelas),
+        hint: 'Standar ×0,80 · Menengah ×1,00 · Premium ×1,35.'
+      },
+      {
+        key: 'desain',
+        id: 'rab-desain',
+        label: 'Sertakan estimasi jasa desain arsitektur / interior',
+        kind: 'toggle',
+        value: RATES.rab.defaults.desain,
+        hint: 'Menambahkan 0,15–0,35 jt/m² dari luas bangunan.',
+        full: true
+      }
+    ]
+  },
+  {
+    mode: 'hvac',
+    fields: [
+      {
+        key: 'luas',
+        id: 'hvac-luas',
+        label: 'Luas area dilayani',
+        kind: 'number',
+        unit: 'm²',
+        range: '1–50.000 m²',
+        hint: 'Area yang dikondisikan oleh sistem tata udara.',
+        value: RATES.hvac.defaults.luas
+      },
+      {
+        key: 'sistem',
+        id: 'hvac-sistem',
+        label: 'Sistem tata udara',
+        kind: 'select',
+        value: RATES.hvac.defaults.sistem,
+        options: entries(OPTION_LABELS.sistem),
+        hint: 'Faktor ×0,80 (Split Wall) hingga ×1,50 (AHU / DX).'
+      },
+      {
+        key: 'kondisi',
+        id: 'hvac-kondisi',
+        label: 'Kondisi gedung',
+        kind: 'select',
+        value: RATES.hvac.defaults.kondisi,
+        options: entries(OPTION_LABELS.kondisi),
+        hint: 'Retrofit / renovasi menambah faktor ×1,15.',
+        full: true
+      }
+    ]
+  },
+  {
+    mode: 'maintenance',
+    fields: [
+      {
+        key: 'luas',
+        id: 'mnt-luas',
+        label: 'Luas area dikelola',
+        kind: 'number',
+        unit: 'm²',
+        range: '1–50.000 m²',
+        hint: 'Contoh awal: 100 m² dengan cakupan semi-comprehensive.',
+        value: RATES.maintenance.defaults.luas
+      },
+      {
+        key: 'cakupan',
+        id: 'mnt-cakupan',
+        label: 'Cakupan layanan',
+        kind: 'select',
+        value: RATES.maintenance.defaults.cakupan,
+        options: entries(OPTION_LABELS.cakupan),
+        hint: 'Preventive ×1,00 · Semi-Comprehensive ×1,30 · Comprehensive ×1,80.'
+      },
+      {
+        key: 'frekuensi',
+        id: 'mnt-frekuensi',
+        label: 'Frekuensi kunjungan',
+        kind: 'select',
+        value: RATES.maintenance.defaults.frekuensi,
+        options: entries(OPTION_LABELS.frekuensi),
+        hint: '2× per bulan ×1,25 · 4× per bulan ×1,60.',
+        full: true
+      }
+    ]
+  }
+];
+
+const waHref = waLink(buildContextMessage('simulasi estimasi proyek PT TriArch Megah Indonesia'));
+---
+
+<section class="sim-section" id="simulasi" data-sim-root aria-labelledby="sim-heading">
+  <div class="container-x">
+    <h2 class="sim-sr" id="sim-heading">Simulasi Estimasi Proyek</h2>
+
+    <noscript>
+      <p class="callout callout--warning sim-noscript">
+        Simulasi memerlukan JavaScript untuk menghitung estimasi secara langsung. Aktifkan JavaScript
+        di browser Anda, atau <a href={waHref} data-wa-click="simulasi-noscript">konsultasikan kebutuhan Anda via WhatsApp</a>.
+      </p>
+    </noscript>
+
+    <p class="callout callout--warning sim-notice" data-sim-notice role="status" hidden></p>
+
+    <div class="sim-tabs" role="tablist" aria-label="Mode simulasi">
+      {MODES.map((m, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`sim-tab-${m}`}
+          class="sim-tab"
+          aria-controls={`sim-panel-${m}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          data-sim-tab={m}
+        >
+          <span class="sim-tab__no mono">{String(i + 1).padStart(2, '0')}</span>
+          <span>{MODE_META[m].short}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="sim-work">
+      <div class="sim-panels">
+        {PANELS.map((panel, pi) => (
+          <section
+            class="card sim-panel"
+            role="tabpanel"
+            id={`sim-panel-${panel.mode}`}
+            aria-labelledby={`sim-tab-${panel.mode}`}
+            data-sim-panel={panel.mode}
+            hidden={pi !== 0}
+          >
+            <div class="sim-panel__head">
+              <div>
+                <p class="eyebrow sim-panel__kicker">Mode {String(pi + 1).padStart(2, '0')}</p>
+                <h3 class="h3">{MODE_META[panel.mode].title}</h3>
+                <p class="sim-panel__desc">{MODE_META[panel.mode].description}</p>
+              </div>
+              <button
+                type="button"
+                class="sim-reset"
+                data-sim-reset={panel.mode}
+                aria-label={`Reset parameter ${MODE_META[panel.mode].name} ke nilai awal`}
+              >
+                <Icon name="refresh" size={13} />
+                <span>Reset</span>
+              </button>
+            </div>
+
+            <form class="sim-form" novalidate aria-label={`Parameter ${MODE_META[panel.mode].name}`} data-sim-form={panel.mode}>
+              {panel.fields.map((f) => {
+                if (f.kind === 'toggle') {
+                  return (
+                    <div class:list={['field', 'sim-field', f.full && 'sim-field--full']}>
+                      <label class="sim-toggle" for={f.id}>
+                        <input type="checkbox" id={f.id} data-sim-field={f.key} checked={f.value === 1} aria-describedby={`${f.id}-hint`} />
+                        <span class="sim-toggle__track" aria-hidden="true"><span></span></span>
+                        <span class="sim-toggle__text">{f.label}</span>
+                      </label>
+                      {f.hint && <p class="field-hint" id={`${f.id}-hint`}>{f.hint}</p>}
+                    </div>
+                  );
+                }
+
+                if (f.kind === 'select') {
+                  const describedBy = `${f.hint ? `${f.id}-hint ` : ''}${f.id}-error`;
+                  return (
+                    <div class:list={['field', 'sim-field', f.full && 'sim-field--full']}>
+                      <label class="label" for={f.id}>{f.label}</label>
+                      <select class="select" id={f.id} data-sim-field={f.key} aria-describedby={describedBy}>
+                        {(f.options ?? []).map((o) => (
+                          <option value={o.value} selected={o.value === String(f.value)}>{o.label}</option>
+                        ))}
+                      </select>
+                      {f.hint && <p class="field-hint" id={`${f.id}-hint`}>{f.hint}</p>}
+                      <p class="field-error" id={`${f.id}-error`} data-error-for={f.key} hidden></p>
+                    </div>
+                  );
+                }
+
+                const describedBy = `${f.id}-hint ${f.id}-error`;
+                return (
+                  <div class:list={['field', 'sim-field', f.full && 'sim-field--full']}>
+                    <div class="sim-field__label">
+                      <label class="label" for={f.id}>{f.label}</label>
+                      {f.range && <span class="sim-field__range">{f.range}</span>}
+                    </div>
+                    <div class="sim-field__control">
+                      <input
+                        class="input sim-input"
+                        id={f.id}
+                        data-sim-field={f.key}
+                        type="text"
+                        inputmode={f.kind === 'integer' ? 'numeric' : 'decimal'}
+                        autocomplete="off"
+                        spellcheck="false"
+                        value={String(f.value)}
+                        aria-describedby={describedBy}
+                      />
+                      {f.unit && <span class="sim-field__unit" aria-hidden="true">{f.unit}</span>}
+                    </div>
+                    {f.hint && <p class="field-hint" id={`${f.id}-hint`}>{f.hint}</p>}
+                    <p class="field-error" id={`${f.id}-error`} data-error-for={f.key} hidden></p>
+                  </div>
+                );
+              })}
+            </form>
+          </section>
+        ))}
+      </div>
+
+      <div class="sim-result-col">
+        <div class="sim-result" data-sim-result data-valid="true" role="region" aria-label="Kartu hasil simulasi">
+          <div class="sim-result__head">
+            <span class="eyebrow sim-result__kicker">Hasil estimasi</span>
+            <span class="sim-result__code mono" data-out="code">—</span>
+          </div>
+
+          <div class="sim-result__block">
+            <p class="sim-result__label" data-out="label">Estimasi awal</p>
+            <p class="sim-result__value" data-out="value">—</p>
+            <p class="sim-result__sub" data-out="subline">Pilih mode dan sesuaikan parameter untuk melihat estimasi.</p>
+          </div>
+
+          <dl class="sim-result__metrics" data-out="metrics"></dl>
+
+          <div class="sim-result__details">
+            <div>
+              <p class="sim-result__sec-label">Asumsi</p>
+              <ul class="sim-result__list" data-out="assumptions"></ul>
+            </div>
+            <div>
+              <p class="sim-result__sec-label">Dasar acuan</p>
+              <p class="sim-result__ref" data-out="references"></p>
+            </div>
+            <p class="sim-result__disclaimer" data-out="disclaimer"></p>
+          </div>
+
+          <p class="sim-result__stamp mono" data-out="stamp"></p>
+
+          <div class="sim-result__actions">
+            <p class="sim-result__invalid" data-sim-invalid role="status" hidden>
+              Perbaiki input yang ditandai untuk mengaktifkan kembali hasil dan tombol aksi.
+            </p>
+            <button type="button" class="sim-action sim-action--primary" data-sim-action="png">
+              <Icon name="download" size={16} />
+              <span>Unduh Gambar (PNG)</span>
+            </button>
+            <div class="sim-action__row">
+              <button type="button" class="sim-action" data-sim-action="copy">
+                <Icon name="link" size={15} />
+                <span>Salin Link</span>
+              </button>
+              <button type="button" class="sim-action" data-sim-action="wa-share">
+                <Icon name="share" size={15} />
+                <span>Bagikan ke WhatsApp</span>
+              </button>
+            </div>
+            <button type="button" class="sim-action sim-action--wa" data-sim-action="wa-consult">
+              <Icon name="whatsapp" size={16} />
+              <span>Konsultasikan via WhatsApp</span>
+            </button>
+            <button type="button" class="sim-action" data-sim-action="native-share" hidden>
+              <Icon name="share" size={15} />
+              <span>Bagikan…</span>
+            </button>
+            <p class="sim-result__hint">
+              Tanpa login dan tanpa penyimpanan data — perhitungan berjalan di browser Anda.
+            </p>
+          </div>
+        </div>
+
+        <p class="sim-sr" role="status" aria-live="polite" aria-atomic="true" data-sim-live></p>
+        <p class="callout callout--danger sim-action-error" data-sim-action-error role="alert" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kartu PNG 1080×1350 (di luar layar; dirender saat pengguna menekan Unduh Gambar) -->
+  <div class="sim-png-wrap" aria-hidden="true">
+    <div class="sim-png" data-png-card>
+      <div class="sim-png__glow"></div>
+      <div class="sim-png__grid"></div>
+
+      <div class="sim-png__top">
+        <div class="sim-png__brand">
+          <span class="sim-png__logo-badge">
+            <img data-png-logo src="/images/logo/triarch-mark.webp" alt="" width="64" height="48" decoding="async" />
+          </span>
+          <span>
+            <span class="sim-png__brand-name">TRIARCH</span>
+            <span class="sim-png__brand-sub">PT TRIARCH MEGAH INDONESIA</span>
+          </span>
+        </div>
+        <div class="sim-png__top-right">
+          <span class="sim-png__kicker">SIMULASI ESTIMASI</span>
+          <span class="sim-png__mode" data-png="mode">Kapasitas AC</span>
+        </div>
+      </div>
+
+      <div class="sim-png__hero">
+        <p class="sim-png__label" data-png="label"></p>
+        <p class="sim-png__value" data-png="value"></p>
+        <p class="sim-png__sub" data-png="sub"></p>
+      </div>
+
+      <div class="sim-png__metrics" data-png="metrics"></div>
+
+      <div class="sim-png__section">
+        <p class="sim-png__sec-title">Parameter</p>
+        <div class="sim-png__inputs" data-png="inputs"></div>
+      </div>
+
+      <div class="sim-png__section">
+        <p class="sim-png__sec-title">Asumsi utama</p>
+        <ul class="sim-png__list" data-png="assumptions"></ul>
+        <p class="sim-png__ref" data-png="ref"></p>
+      </div>
+
+      <div class="sim-png__bottom">
+        <div class="sim-png__qr">
+          <img data-png-qr alt="" width="164" height="164" />
+        </div>
+        <div class="sim-png__meta">
+          <p class="sim-png__code" data-png="code"></p>
+          <p class="sim-png__stamp" data-png="stamp"></p>
+          <p class="sim-png__disclaimer">
+            Estimasi awal, bukan penawaran resmi. Hasil aktual perlu survei &amp; perhitungan teknis.
+          </p>
+          <p class="sim-png__wa">Konsultasi via WhatsApp <strong>082321257972</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import './ui';
+</script>

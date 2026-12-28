@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href?: string;
+  variant?: 'navy' | 'white' | 'accent' | 'outline' | 'outline-light';
+  size?: 'sm' | 'md' | 'lg';
+  arrow?: 'ne' | 'right' | 'down' | 'none';
+  square?: boolean;
+  class?: string;
+  external?: boolean;
+  type?: 'button' | 'submit';
+  target?: string;
+  rel?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  variant = 'navy',
+  size = 'md',
+  arrow = 'ne',
+  square = false,
+  class: className = '',
+  external,
+  type = 'button',
+  target,
+  rel,
+  ...rest
+} = Astro.props;
+
+const label = (await Astro.slots.render('default')).trim();
+const cls = ['btn', `btn--${variant}`, size !== 'md' && `btn--${size}`, square && 'btn--sq', className]
+  .filter(Boolean)
+  .join(' ');
+const isExternal = external ?? (href ? /^https?:/i.test(href) : false);
+const arrowIcon = arrow === 'ne' ? 'arrow-ne' : arrow === 'right' ? 'arrow-right' : 'arrow-down';
+---
+
+{href ? (
+  <a
+    href={href}
+    class={cls}
+    target={isExternal ? (target ?? '_blank') : target}
+    rel={isExternal ? (rel ?? 'noopener noreferrer') : rel}
+    {...rest}
+  >
+    <span class="btn__label">
+      <span class="btn__text" set:html={label}></span>
+      <span class="btn__text btn__text--clone" aria-hidden="true" set:html={label}></span>
+    </span>
+    {arrow !== 'none' && (
+      <Icon name={arrowIcon} size={16} stroke={1.8} class={`btn__arrow btn__arrow--${arrow}`} />
+    )}
+  </a>
+) : (
+  <button type={type} class={cls} {...rest}>
+    <span class="btn__label">
+      <span class="btn__text" set:html={label}></span>
+      <span class="btn__text btn__text--clone" aria-hidden="true" set:html={label}></span>
+    </span>
+    {arrow !== 'none' && (
+      <Icon name={arrowIcon} size={16} stroke={1.8} class={`btn__arrow btn__arrow--${arrow}`} />
+    )}
+  </button>
+)}

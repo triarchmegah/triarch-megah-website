@@ -1,0 +1,402 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import ProfileKpi from '@/components/sections/ProfileKpi.astro';
+import PrismaGrid from '@/components/sections/PrismaGrid.astro';
+import Legalitas from '@/components/sections/Legalitas.astro';
+import ProcessTimeline from '@/components/sections/ProcessTimeline.astro';
+import Founders from '@/components/sections/Founders.astro';
+import Clients from '@/components/sections/Clients.astro';
+import CtaPenutup from '@/components/sections/CtaPenutup.astro';
+import SplitHeading from '@/components/ui/SplitHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import LineArt from '@/components/ui/LineArt.astro';
+import { VISION, MISSIONS, ADVANTAGES, PROCESS_STEPS } from '@/data/about';
+const ADV_ART = ['adv-1', 'adv-2', 'adv-3'] as const;
+
+const crumbs = [
+  { name: 'Beranda', path: '/' },
+  { name: 'Tentang Kami', path: '/tentang-kami' }
+];
+---
+
+<BaseLayout
+  title="Tentang Kami — PT TriArch Megah Indonesia"
+  description="Profil PT TriArch Megah Indonesia: visi & misi, nilai PRISMA, keunggulan, legalitas, founder, serta klien dan brand yang ditangani."
+  path="/tentang-kami"
+  ogImage="/og/default.png"
+  crumbs={crumbs}
+>
+  <PageHero
+    eyebrow="Tentang Kami"
+    lines={['Sinergi keahlian,', 'komitmen pada hasil.']}
+    description="PT TriArch Megah Indonesia hadir sebagai mitra satu pintu untuk konstruksi, arsitektur, desain interior, sistem tata udara (HVAC-R), dan pemeliharaan fasilitas."
+    crumbs={[
+      { name: 'Beranda', href: '/' },
+      { name: 'Tentang Kami' }
+    ]}
+    image="/images/hero/hero-2.webp"
+  />
+
+  <ProfileKpi />
+
+  <!-- Visi & Misi -->
+  <section class="vision section-pad" id="visi-misi">
+    <div class="container-x">
+      <div class="vision__head">
+        <div>
+          <p class="eyebrow vision__eyebrow" data-reveal="fade">Visi &amp; Misi</p>
+          <SplitHeading
+            as="h2"
+            class="h2 vision__statement"
+            lines={['Menjadi perusahaan holding', 'terkemuka dan terpercaya', 'di Indonesia.']}
+          />
+        </div>
+        <div class="vision__aside" data-reveal="fade">
+          <p class="vision__support">{VISION.supporting}</p>
+          <div class="vision__tags">
+            {VISION.tags.map((t) => <span class="chip">{t}</span>)}
+          </div>
+        </div>
+      </div>
+
+      <div class="vision__missions-head" data-reveal="fade">
+        <p class="eyebrow vision__missions-eyebrow">Misi Kami</p>
+        <p class="vision__side-note">Empat komitmen yang menjadi arah kerja kami di setiap proyek.</p>
+      </div>
+      <ol class="missions">
+        {MISSIONS.map((m) => (
+          <li class="mission" data-reveal="fade">
+            <span class="mission__icon" aria-hidden="true"><Icon name={m.icon} size={20} /></span>
+            <span class="mono mission__no">{m.no}</span>
+            <h3 class="mission__title">{m.title}</h3>
+            <p class="mission__text">{m.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <PrismaGrid />
+
+  <!-- Keunggulan -->
+  <section class="advantages section-pad" id="keunggulan">
+    <div class="container-x">
+      <div class="advantages__head">
+        <div>
+          <p class="eyebrow advantages__eyebrow" data-reveal="fade">Keunggulan</p>
+          <SplitHeading as="h2" class="h2 advantages__title" lines={['Mengapa bekerja', 'dengan TriArch.']} />
+        </div>
+        <p class="advantages__intro" data-reveal="fade">
+          Tiga alasan utama klien mempercayakan perancangan hingga pemeliharaan fasilitasnya kepada kami.
+        </p>
+      </div>
+
+      <ol class="adv-list">
+        {ADVANTAGES.map((a, i) => (
+          <li class="adv" data-reveal="fade" data-line-group>
+            <div class="adv__art" aria-hidden="true">
+              <LineArt name={ADV_ART[i] ?? 'adv-1'} />
+            </div>
+            <div class="adv__content">
+              <div class="adv__meta">
+                <span class="mono adv__no">{a.no}</span>
+                <span class="mono adv__of">/ 03</span>
+              </div>
+              <h3 class="adv__title">{a.title}</h3>
+              <p class="adv__text">{a.text}</p>
+            </div>
+            <span class="adv__arrow" aria-hidden="true"><Icon name="arrow-ne" size={18} /></span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <ProcessTimeline
+    eyebrow="Cara Kerja"
+    titleLines={['Empat langkah,', 'satu alur kerja.']}
+    intro="Alur kerja yang jelas dari diskusi awal hingga serah terima — setiap tahap memiliki keluaran yang terukur."
+    steps={PROCESS_STEPS}
+    tone="muted"
+    id="proses"
+  />
+
+  <Legalitas />
+  <Founders />
+  <Clients />
+  <CtaPenutup
+    eyebrow="Terhubung dengan Kami"
+    lines={['Ingin tahu lebih lanjut', 'tentang tim kami?']}
+    description="Sampaikan kebutuhan Anda melalui WhatsApp. Kami akan menjawab pertanyaan seputar layanan, pengalaman, dan proses kerja."
+    context="profil dan layanan PT TriArch Megah Indonesia"
+  />
+</BaseLayout>
+
+<style>
+  /* ---------- Visi & Misi ---------- */
+  .vision {
+    background: var(--color-surface-muted);
+  }
+  .vision__head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .vision__eyebrow {
+    color: var(--color-accent-600);
+    margin-bottom: 1.25rem;
+  }
+  .vision__statement {
+    max-width: 20ch;
+  }
+  .vision__aside {
+    align-self: end;
+    max-width: 44ch;
+  }
+  .vision__support {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-ink-2);
+  }
+  .vision__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .vision__missions-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .vision__missions-eyebrow {
+    color: var(--color-accent-600);
+  }
+  .vision__side-note {
+    max-width: 42ch;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-ink-2);
+  }
+  .missions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .mission {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: clamp(1.35rem, 2.2vw, 1.7rem);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-surface-base);
+    transition:
+      transform var(--duration-base) var(--ease-editorial),
+      border-color var(--duration-base) var(--ease-micro),
+      box-shadow var(--duration-base) var(--ease-editorial);
+  }
+  .mission:hover {
+    transform: translateY(-3px);
+    border-color: rgba(10, 22, 40, 0.22);
+    box-shadow: 0 20px 38px -30px rgba(10, 22, 40, 0.25);
+  }
+  .mission__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: var(--color-primary-900);
+    color: var(--color-prestige-500);
+    transition:
+      background-color var(--duration-base) var(--ease-micro),
+      color var(--duration-base) var(--ease-micro);
+  }
+  .mission:hover .mission__icon {
+    background: var(--color-accent-600);
+    color: #ffffff;
+  }
+  .mission__no {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.25rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--color-ink-2);
+    opacity: 0.55;
+  }
+  .mission__title {
+    padding-right: 1.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.35vw, 1.15rem);
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+  .mission__text {
+    font-size: 0.875rem;
+    line-height: 1.68;
+    color: var(--color-ink-2);
+  }
+
+  /* ---------- Keunggulan ---------- */
+  .advantages {
+    background: var(--color-surface-base);
+  }
+  .advantages__head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+  }
+  .advantages__eyebrow {
+    color: var(--color-accent-600);
+    margin-bottom: 1.25rem;
+  }
+  .advantages__title {
+    max-width: 14ch;
+  }
+  .advantages__intro {
+    max-width: 40ch;
+    align-self: end;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-ink-2);
+  }
+  .adv-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--color-hairline);
+  }
+  .adv {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: center;
+    padding: clamp(1.6rem, 2.8vw, 2.3rem) 0;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .adv__art {
+    width: clamp(128px, 15vw, 180px);
+    color: var(--color-primary-900);
+    transition:
+      color var(--duration-base) var(--ease-micro),
+      transform var(--duration-base) var(--ease-editorial);
+  }
+  .adv:hover .adv__art {
+    color: var(--color-accent-600);
+    transform: translateY(-3px);
+  }
+  .adv__content {
+    min-width: 0;
+  }
+  .adv__meta {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+  .adv__no {
+    color: var(--color-prestige-500);
+  }
+  .adv__of {
+    color: var(--color-ink-2);
+    opacity: 0.55;
+  }
+  .adv__title {
+    max-width: 18ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+  .adv__text {
+    margin-top: 0.7rem;
+    max-width: 48ch;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-ink-2);
+  }
+  .adv__arrow {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    border: 1px solid var(--color-hairline);
+    color: var(--color-ink-2);
+    transition:
+      background-color var(--duration-base) var(--ease-micro),
+      border-color var(--duration-base) var(--ease-micro),
+      color var(--duration-base) var(--ease-micro),
+      transform var(--duration-base) var(--ease-editorial);
+  }
+  .adv:hover .adv__arrow {
+    background: var(--color-primary-900);
+    border-color: var(--color-primary-900);
+    color: #ffffff;
+    transform: translate(3px, -3px);
+  }
+  @media (min-width: 640px) {
+    .missions {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 768px) {
+    .adv {
+      grid-template-columns: 156px 1fr 44px;
+      gap: clamp(1.5rem, 3vw, 3rem);
+    }
+    .adv__art {
+      width: 100%;
+    }
+    .adv__arrow {
+      display: inline-flex;
+    }
+  }
+  @media (min-width: 1024px) {
+    .vision__head {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: end;
+      gap: 3rem;
+    }
+    .advantages__head {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+    }
+    .adv {
+      grid-template-columns: 190px 1fr 44px;
+    }
+    .missions {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mission,
+    .mission__icon,
+    .adv__art,
+    .adv__arrow {
+      transition: none;
+    }
+  }
+</style>

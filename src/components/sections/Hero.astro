@@ -1,0 +1,486 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import SplitHeading from '@/components/ui/SplitHeading.astro';
+import { buildContextMessage, waLink } from '@/lib/wa';
+
+const waHref = waLink(buildContextMessage('kebutuhan proyek saya'));
+
+const slides = [
+  {
+    src: '/images/hero/hero-1.webp',
+    alt: 'Fasilitas komersial dengan sistem tata udara terintegrasi',
+    label: 'Design & Build Terpadu'
+  },
+  {
+    src: '/images/hero/hero-2.webp',
+    alt: 'Ruang mekanikal dengan instalasi sistem tata udara',
+    label: 'Rekayasa HVAC-R & ME'
+  },
+  {
+    src: '/images/hero/hero-3.webp',
+    alt: 'Bangunan dengan pekerjaan struktur dan arsitektural',
+    label: 'Konstruksi & Pemeliharaan'
+  }
+];
+---
+
+<section class="hero" id="hero" aria-label="Sorotan utama" data-hero>
+  <div class="hero__slides" aria-hidden="true">
+    {slides.map((s, i) => (
+      <div class:list={['hero__slide', i === 0 && 'is-active']} data-slide={i}>
+        <img
+          src={s.src}
+          alt=""
+          width="1920"
+          height="1080"
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : 'auto'}
+          decoding="async"
+        />
+      </div>
+    ))}
+    <div class="hero__overlay"></div>
+  </div>
+
+  <div class="container-x hero__content">
+    <p class="hero__eyebrow eyebrow" data-reveal="fade">
+      PT TRIARCH MEGAH INDONESIA <span class="hero__sep">/</span> DESIGN &amp; BUILD TERPADU
+    </p>
+    <SplitHeading
+      as="h1"
+      class="display hero__title"
+      lines={['Konstruksi, Arsitektur,', '& Tata Udara Terpadu.']}
+    />
+    <p class="hero__sub" data-reveal="fade">
+      Sinergi keahlian teknik sipil, estetika perancangan ruang, dan rekayasa HVAC-R untuk
+      fasilitas perkantoran, komersial, residensial, hingga industri yang kokoh dan fungsional.
+    </p>
+    <div class="hero__cta" data-reveal="fade">
+      <Button href={waHref} variant="white" size="lg" data-wa-click="hero">Konsultasi Proyek</Button>
+      <Button href="/simulasi" variant="outline-light" size="lg" arrow="right">Simulasi Estimasi</Button>
+    </div>
+  </div>
+
+  <div class="container-x hero__bottom">
+    <div class="hero__counter" aria-hidden="true">
+      <span class="mono hero__idx" data-hero-current>01</span>
+      <span class="hero__slash">/</span>
+      <span class="mono hero__total">{String(slides.length).padStart(2, '0')}</span>
+    </div>
+
+    <div class="hero__dots" role="group" aria-label="Pilih slide hero">
+      {slides.map((s, i) => (
+        <button
+          type="button"
+          class:list={['hero__dot', i === 0 && 'is-active']}
+          data-hero-dot={i}
+          aria-label={`Tampilkan slide ${i + 1}: ${s.label}`}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+        >
+          <span class="hero__dot-bar"><span></span></span>
+          <span class="hero__dot-label">{s.label}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="hero__meta">
+      <button
+        type="button"
+        class="hero__pause"
+        data-hero-pause
+        aria-label="Jeda slideshow"
+        aria-pressed="false"
+        title="Jeda slideshow"
+      >
+        <Icon name="pause" size={12} class="hero__pause-icon" />
+        <Icon name="play" size={12} class="hero__play-icon" />
+        <span class="hero__pause-label" data-hero-pause-label>Jeda</span>
+      </button>
+      <span class="hero__place mono">BEKASI &middot; JAWA BARAT &middot; ID</span>
+      <a href="#profil" class="hero__scroll" aria-label="Gulir ke bagian profil perusahaan">
+        <span>Gulir</span>
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    background: var(--color-primary-900);
+    color: #ffffff;
+    overflow: hidden;
+  }
+  .hero__slides {
+    position: absolute;
+    inset: 0;
+  }
+  .hero__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.2s var(--ease-editorial);
+  }
+  .hero__slide.is-active {
+    opacity: 1;
+  }
+  .hero__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.05);
+    will-change: transform;
+    --pan-x: -1.8%;
+    --pan-y: -1%;
+  }
+  .hero__slide:nth-child(1) img {
+    --pan-x: -2%;
+    --pan-y: -1%;
+  }
+  .hero__slide:nth-child(2) img {
+    --pan-x: 1.8%;
+    --pan-y: -1.2%;
+  }
+  .hero__slide:nth-child(3) img {
+    --pan-x: -1.4%;
+    --pan-y: 1.1%;
+  }
+  .hero__slide.is-active img {
+    animation: hero-kenburns 8s ease-in-out infinite alternate;
+  }
+  .hero.is-paused .hero__slide.is-active img {
+    animation-play-state: paused;
+  }
+  @keyframes hero-kenburns {
+    from {
+      transform: scale(1.05) translate3d(0, 0, 0);
+    }
+    to {
+      transform: scale(1.16) translate3d(var(--pan-x), var(--pan-y), 0);
+    }
+  }
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(10, 22, 40, 0.62) 0%, rgba(10, 22, 40, 0.3) 42%, rgba(10, 22, 40, 0.9) 100%),
+      linear-gradient(90deg, rgba(10, 22, 40, 0.78) 0%, rgba(10, 22, 40, 0.24) 68%, rgba(10, 22, 40, 0.1) 100%);
+  }
+  .hero__content {
+    position: relative;
+    z-index: 2;
+    padding-top: 7.5rem;
+    padding-bottom: 12rem;
+  }
+  .hero__eyebrow {
+    color: rgba(255, 255, 255, 0.82);
+    margin-bottom: 1.5rem;
+  }
+  .hero__sep {
+    color: var(--color-prestige-500);
+    margin-inline: 0.35rem;
+  }
+  .hero__title {
+    max-width: 16ch;
+    color: #ffffff;
+  }
+  .hero__sub {
+    margin-top: 1.5rem;
+    max-width: 52ch;
+    font-size: clamp(1rem, 1.35vw, 1.1875rem);
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+  .hero__bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding-bottom: 1.4rem;
+  }
+  .hero__counter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .hero__idx {
+    font-size: 1.625rem;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+  }
+  .hero__slash,
+  .hero__total {
+    font-size: 0.8125rem;
+  }
+  .hero__dots {
+    display: none;
+    align-items: flex-end;
+    gap: 1.5rem;
+  }
+  .hero__dot {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: rgba(255, 255, 255, 0.55);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--duration-fast);
+  }
+  .hero__dot-bar {
+    display: block;
+    width: 72px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.22);
+    overflow: hidden;
+  }
+  .hero__dot-bar span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--color-prestige-500);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .hero__dot.is-active {
+    color: #ffffff;
+  }
+  .hero__dot.is-active .hero__dot-bar span {
+    transform: scaleX(1);
+    transition: transform 6s linear;
+  }
+  .hero.is-paused .hero__dot.is-active .hero__dot-bar span {
+    transition: none;
+  }
+  .hero__dot:hover {
+    color: #ffffff;
+  }
+  .hero__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-right: 68px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+  .hero__pause {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    height: 32px;
+    padding: 0 0.75rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-micro),
+      border-color var(--duration-fast) var(--ease-micro);
+  }
+  .hero__pause:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.55);
+  }
+  .hero__pause :global(.hero__play-icon) {
+    display: none;
+  }
+  .hero.is-paused .hero__pause :global(.hero__pause-icon) {
+    display: none;
+  }
+  .hero.is-paused .hero__pause :global(.hero__play-icon) {
+    display: block;
+  }
+  .hero__place {
+    display: none;
+    letter-spacing: 0.12em;
+  }
+  .hero__scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .hero__scroll-line {
+    position: relative;
+    display: block;
+    width: 1px;
+    height: 34px;
+    background: rgba(255, 255, 255, 0.28);
+    overflow: hidden;
+  }
+  .hero__scroll-line::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 50%;
+    background: var(--color-prestige-500);
+    animation: scroll-cue 2.2s var(--ease-editorial) infinite;
+  }
+  @keyframes scroll-cue {
+    0% {
+      transform: translateY(-110%);
+    }
+    100% {
+      transform: translateY(220%);
+    }
+  }
+  @media (min-width: 640px) {
+    .hero__place {
+      display: inline;
+    }
+  }
+  @media (min-width: 1024px) {
+    .hero__dots {
+      display: flex;
+    }
+    .hero__content {
+      padding-bottom: 10rem;
+    }
+  }
+  @media (max-width: 639px) {
+    .hero__content {
+      padding-top: 6rem;
+      padding-bottom: 8rem;
+    }
+  }
+  @media (max-width: 520px) {
+    .hero__bottom {
+      flex-wrap: wrap;
+      row-gap: 0.75rem;
+    }
+    .hero__meta {
+      order: 2;
+    }
+    .hero__scroll span:first-child {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__slide img,
+    .hero__slide.is-active img {
+      transform: none;
+      transition: none;
+      animation: none;
+    }
+    .hero__dot.is-active .hero__dot-bar span {
+      transform: scaleX(1);
+      transition: none;
+    }
+    .hero__scroll-line::after {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero) {
+    const slides = Array.from(hero.querySelectorAll<HTMLElement>('[data-slide]'));
+    const dots = Array.from(hero.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
+    const current = hero.querySelector<HTMLElement>('[data-hero-current]');
+    const pauseBtn = hero.querySelector<HTMLButtonElement>('[data-hero-pause]');
+    const pauseLabel = hero.querySelector<HTMLElement>('[data-hero-pause-label]');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const INTERVAL = 6000;
+    let index = 0;
+    let timer: number | undefined;
+    let userPaused = reduce;
+
+    function show(next: number) {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === index);
+        dot.setAttribute('aria-pressed', String(i === index));
+      });
+      if (current) current.textContent = String(index + 1).padStart(2, '0');
+    }
+
+    function stop() {
+      if (timer !== undefined) window.clearInterval(timer);
+      timer = undefined;
+    }
+
+    function start() {
+      stop();
+      if (userPaused) return;
+      timer = window.setInterval(() => show(index + 1), INTERVAL);
+    }
+
+    function syncPaused() {
+      hero!.classList.toggle('is-paused', userPaused);
+      pauseBtn?.setAttribute('aria-pressed', String(userPaused));
+      pauseBtn?.setAttribute('aria-label', userPaused ? 'Putar slideshow' : 'Jeda slideshow');
+      pauseBtn?.setAttribute('title', userPaused ? 'Putar slideshow' : 'Jeda slideshow');
+      if (pauseLabel) pauseLabel.textContent = userPaused ? 'Putar' : 'Jeda';
+    }
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        show(i);
+        if (!userPaused) start();
+      });
+    });
+
+    if (pauseBtn) {
+      if (reduce) {
+        pauseBtn.hidden = true;
+      } else {
+        pauseBtn.addEventListener('click', () => {
+          userPaused = !userPaused;
+          syncPaused();
+          if (userPaused) stop();
+          else start();
+        });
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    syncPaused();
+    start();
+  }
+</script>

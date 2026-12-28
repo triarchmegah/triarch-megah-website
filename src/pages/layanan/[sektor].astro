@@ -1,0 +1,430 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaPenutup from '@/components/sections/CtaPenutup.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import SplitHeading from '@/components/ui/SplitHeading.astro';
+import ProjectCard from '@/components/portfolio/ProjectCard.astro';
+import { SERVICES, type Service } from '@/data/services';
+import { buildContextMessage, waLink } from '@/lib/wa';
+
+export function getStaticPaths() {
+  return SERVICES.map((service) => ({
+    params: { sektor: service.id },
+    props: { service }
+  }));
+}
+
+interface Props {
+  service: Service;
+}
+
+const { service: s } = Astro.props;
+
+const HERO_LINES: Record<string, string[]> = {
+  'konstruksi-sipil': ['Konstruksi & Sipil,', 'dari fondasi ke finishing.'],
+  'arsitektur-interior': ['Arsitektur & Interior,', 'fungsional dan estetis.'],
+  'hvac-me': ['Rekayasa HVAC & ME', 'yang presisi dan terukur.'],
+  'maintenance-fasilitas': ['Pemeliharaan Fasilitas,', 'lewat Maintenance Retainer.']
+};
+
+const SEO_TITLE: Record<string, string> = {
+  'konstruksi-sipil': 'Konstruksi & Sipil — PT TriArch Megah Indonesia',
+  'arsitektur-interior': 'Arsitektur & Desain Interior — PT TriArch Megah',
+  'hvac-me': 'Sistem Tata Udara (HVAC) & ME — PT TriArch Megah',
+  'maintenance-fasilitas': 'Maintenance Fasilitas — PT TriArch Megah Indonesia'
+};
+
+const SEO_DESC: Record<string, string> = {
+  'konstruksi-sipil':
+    'Layanan konstruksi & sipil PT TriArch Megah Indonesia: pembangunan dan renovasi gedung, struktur beton, dan penyelesaian arsitektural.',
+  'arsitektur-interior':
+    'Layanan arsitektur & desain interior PT TriArch Megah Indonesia: space planning, DED, desain interior, dan visualisasi 3D fotorealistik.',
+  'hvac-me':
+    'Layanan HVAC & ME PT TriArch Megah Indonesia: instalasi dan perawatan AC sentral, ducting, chiller, AHU DX, VRV/VRF, hingga clean room.',
+  'maintenance-fasilitas':
+    'Layanan pemeliharaan fasilitas PT TriArch Megah Indonesia: maintenance retainer, inspeksi preventif, dan troubleshooting sistem gedung.'
+};
+
+const category = s.id === 'hvac-me' || s.id === 'maintenance-fasilitas' ? 'hvac' : 'arsitektur';
+const related = (await getCollection('portfolio'))
+  .filter((entry) => entry.data.category === category)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3)
+  .map((entry) => ({
+    slug: entry.id,
+    title: entry.data.title,
+    order: entry.data.order,
+    category: entry.data.category,
+    categoryLabel: entry.data.categoryLabel,
+    location: entry.data.location,
+    locationNote: entry.data.locationNote,
+    summary: entry.data.summary,
+    cover: entry.data.cover,
+    coverAlt: entry.data.coverAlt
+  }));
+
+const others = SERVICES.filter((x) => x.id !== s.id);
+const waHref = waLink(buildContextMessage(s.waContext));
+const path = `/layanan/${s.id}`;
+const crumbs = [
+  { name: 'Beranda', path: '/' },
+  { name: 'Layanan', path: '/layanan' },
+  { name: s.shortTitle, path }
+];
+---
+
+<BaseLayout
+  title={SEO_TITLE[s.id] ?? `${s.shortTitle} — PT TriArch Megah`}
+  description={SEO_DESC[s.id] ?? s.description}
+  path={path}
+  ogImage="/og/layanan.png"
+  crumbs={crumbs}
+>
+  <PageHero
+    eyebrow={`Layanan ${s.no} — ${s.shortTitle}`}
+    lines={HERO_LINES[s.id] ?? [s.title, s.tagline]}
+    description={s.description}
+    crumbs={[
+      { name: 'Beranda', href: '/' },
+      { name: 'Layanan', href: '/layanan' },
+      { name: s.shortTitle }
+    ]}
+    image={s.image}
+  />
+
+  <section class="sektor-detail section-pad">
+    <div class="container-x">
+      <div class="sektor-detail__grid">
+        <div class="sektor-detail__main">
+          <p class="eyebrow sektor-detail__eyebrow" data-reveal="fade">Ruang Lingkup</p>
+          <SplitHeading
+            as="h2"
+            class="h2 sektor-detail__title"
+            lines={['Yang kami kerjakan', 'di sektor ini.']}
+          />
+          <p class="lead sektor-detail__lead" data-reveal="fade">{s.description}</p>
+
+          <ol class="detail-scope">
+            {s.scope.map((item, i) => (
+              <li class="detail-scope__item" data-reveal="fade">
+                <span class="mono detail-scope__no">{String(i + 1).padStart(2, '0')}</span>
+                <p>{item}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <aside class="detail-aside" data-reveal="fade">
+          <div class="detail-cta">
+            <p class="eyebrow detail-cta__eyebrow">Langkah Berikutnya</p>
+            <h3 class="detail-cta__title">Mulai dari gambaran awal.</h3>
+            <p class="detail-cta__text">
+              Coba {s.simLabel} untuk melihat rentang estimasi, lalu konsultasikan kebutuhan{' '}
+              {s.shortTitle} Anda langsung dengan tim kami.
+            </p>
+            <div class="detail-cta__actions">
+              <Button href={`/simulasi?mode=${s.simMode}`} variant="white" arrow="right">
+                {s.simLabel}
+              </Button>
+              <Button
+                href={waHref}
+                variant="outline-light"
+                data-wa-click={`sektor-${s.id}`}
+              >
+                Konsultasi via WhatsApp
+              </Button>
+            </div>
+          </div>
+          <div class="detail-meta">
+            <span class="mono detail-meta__no">SEKTOR {s.no} / 04</span>
+            <p class="detail-meta__tag">{s.tagline}</p>
+            <a href="/layanan" class="link-arrow link-arrow--light detail-meta__all">
+              Lihat semua sektor
+              <Icon name="arrow-right" size={15} />
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="detail-related section-pad">
+      <div class="container-x">
+        <div class="detail-related__head">
+          <div>
+            <p class="eyebrow detail-related__eyebrow" data-reveal="fade">Proyek Terkait</p>
+            <SplitHeading
+              as="h2"
+              class="h2 detail-related__title"
+              lines={['Rekam jejak', 'yang terdokumentasi.']}
+            />
+          </div>
+          <a href="/portofolio" class="link-arrow">
+            Lihat semua portofolio
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+        <div class="detail-related__grid">
+          {related.map((project, i) => (
+            <ProjectCard project={project} eager={i === 0} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="detail-others section-pad">
+    <div class="container-x">
+      <p class="eyebrow detail-others__eyebrow" data-reveal="fade">Sektor Lainnya</p>
+      <div class="detail-others__grid">
+        {others.map((o) => (
+          <a href={`/layanan/${o.id}`} class="other-link" data-reveal="fade">
+            <span class="mono other-link__no">{o.no}</span>
+            <span class="other-link__text">
+              <span class="other-link__title">{o.title}</span>
+              <span class="other-link__tag">{o.tagline}</span>
+            </span>
+            <span class="other-link__arrow" aria-hidden="true">
+              <Icon name="arrow-ne" size={18} />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaPenutup
+    eyebrow="Diskusikan Proyek"
+    lines={['Butuh solusi', 'di sektor ini?']}
+    description="Sampaikan kebutuhan dan kondisi proyek Anda. Tim akan membantu menentukan lingkup, jadwal survei, dan langkah teknis berikutnya."
+    context={s.waContext}
+    showSim
+  />
+</BaseLayout>
+
+<style>
+  .sektor-detail__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2.25rem, 5vw, 4.5rem);
+  }
+  .sektor-detail__eyebrow {
+    color: var(--color-accent-600);
+    margin-bottom: 1.25rem;
+  }
+  .sektor-detail__title {
+    max-width: 16ch;
+  }
+  .sektor-detail__lead {
+    margin-top: 1.5rem;
+    max-width: 54ch;
+  }
+  .detail-scope {
+    list-style: none;
+    margin: clamp(2rem, 4vw, 2.75rem) 0 0;
+    padding: 0;
+    border-top: 1px solid var(--color-hairline);
+  }
+  .detail-scope__item {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    gap: 0.75rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .detail-scope__no {
+    padding-top: 0.25rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: var(--color-accent-600);
+  }
+  .detail-scope__item p {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-ink);
+  }
+  .detail-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .detail-cta {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: var(--radius-md);
+    background: var(--color-primary-900);
+    color: #ffffff;
+    box-shadow: 0 28px 56px -36px rgba(10, 22, 40, 0.55);
+  }
+  .detail-cta__eyebrow {
+    color: var(--color-prestige-500);
+  }
+  .detail-cta__title {
+    margin-top: 0.85rem;
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+    color: #ffffff;
+  }
+  .detail-cta__text {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .detail-cta__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .detail-meta {
+    padding: 1.25rem 1.35rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-surface-muted);
+  }
+  .detail-meta__no {
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    color: var(--color-accent-600);
+  }
+  .detail-meta__tag {
+    margin-top: 0.45rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-primary-900);
+  }
+  .detail-meta__all {
+    margin-top: 0.85rem;
+    font-size: 0.875rem;
+    color: var(--color-primary-900);
+  }
+  .link-arrow--light.detail-meta__all {
+    color: var(--color-primary-900);
+  }
+  .detail-related {
+    background: var(--color-surface-muted);
+  }
+  .detail-related__head {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .detail-related__eyebrow {
+    color: var(--color-accent-600);
+    margin-bottom: 1.25rem;
+  }
+  .detail-related__title {
+    max-width: 16ch;
+  }
+  .detail-related__head .link-arrow {
+    align-self: flex-start;
+  }
+  .detail-related__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .detail-others__eyebrow {
+    color: var(--color-accent-600);
+    margin-bottom: 1.25rem;
+  }
+  .detail-others__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--color-hairline);
+  }
+  .other-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--color-hairline);
+    text-decoration: none;
+    color: var(--color-ink);
+    transition: background-color var(--duration-base) var(--ease-micro);
+  }
+  .other-link__no {
+    font-size: 0.6875rem;
+    color: var(--color-accent-600);
+  }
+  .other-link__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+  .other-link__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .other-link__tag {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-ink-2);
+  }
+  .other-link__arrow {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    border: 1px solid var(--color-hairline);
+    color: var(--color-ink-2);
+    transition:
+      background-color var(--duration-base) var(--ease-micro),
+      border-color var(--duration-base) var(--ease-micro),
+      color var(--duration-base) var(--ease-micro),
+      transform var(--duration-base) var(--ease-editorial);
+  }
+  .other-link:hover .other-link__arrow {
+    background: var(--color-primary-900);
+    border-color: var(--color-primary-900);
+    color: #ffffff;
+    transform: translate(3px, -3px);
+  }
+  @media (min-width: 640px) {
+    .detail-related__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .sektor-detail__grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: start;
+    }
+    .detail-aside {
+      position: sticky;
+      top: 7rem;
+    }
+    .detail-related__head {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+    .detail-related__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .detail-others__grid {
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 2rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .other-link__arrow {
+      transition: none;
+    }
+  }
+</style>

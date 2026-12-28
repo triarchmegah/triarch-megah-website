@@ -1,0 +1,589 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaPenutup from '@/components/sections/CtaPenutup.astro';
+import Simulator from '@/features/simulator/Simulator.astro';
+import Accordion from '@/components/ui/Accordion.astro';
+import Icon from '@/components/ui/Icon.astro';
+import LineArt from '@/components/ui/LineArt.astro';
+import SplitHeading from '@/components/ui/SplitHeading.astro';
+import { SIM_FAQ } from '@/data/faq';
+import { RATES, MODE_META } from '@/data/rates';
+
+const READ_ART = ['read-1', 'read-2', 'read-3', 'read-4'] as const;
+
+const crumbs = [
+  { name: 'Beranda', path: '/' },
+  { name: 'Simulasi', path: '/simulasi' }
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: SIM_FAQ.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a }
+  }))
+};
+
+const READ_STEPS = [
+  {
+    no: '01',
+    title: 'Headline & rentang',
+    text: 'Angka besar adalah perkiraan utama — kebutuhan BTU/hr untuk AC, atau rentang biaya untuk RAB, HVAC, dan maintenance. Hasil selalu disajikan sebagai rentang untuk menggambarkan ketidakpastian sebelum survei.'
+  },
+  {
+    no: '02',
+    title: 'Metrik pendukung',
+    text: 'Baris di bawah headline menunjukkan rekomendasi PK, tarif per m², rentang tahunan, atau faktor pengali yang membentuk estimasi. Gunakan sebagai pembanding cepat antar skenario.'
+  },
+  {
+    no: '03',
+    title: 'Asumsi & dasar acuan',
+    text: 'Setiap hasil mencantumkan asumsi utama dan dasar acuan — prinsip SNI 6390:2020 untuk kapasitas AC, prinsip Permen PUPR No. 8/2023 untuk RAB, serta tarif indikatif internal untuk HVAC dan maintenance.'
+  },
+  {
+    no: '04',
+    title: 'Kode & tautan simulasi',
+    text: 'Kode SIM-… bersifat deterministik: parameter yang sama selalu menghasilkan kode yang sama. Salin tautan atau unduh PNG agar penerima dapat membuka ulang simulasi dengan parameter identik.'
+  }
+];
+
+const LIMITS = [
+  {
+    mode: 'ac',
+    icon: 'wind',
+    name: MODE_META.ac.name,
+    basis: 'SNI 6390:2020',
+    includes:
+      'Beban dasar per tipe ruangan (700–900 BTU/hr/m²), koreksi tinggi plafon, paparan matahari, jumlah penghuni, dan beban peralatan listrik.',
+    excludes:
+      'Perhitungan beban pendinginan rinci (CLTD/RTS), beban kaca & orientasi bangunan, infiltrasi/ventilasi, dan pemilihan unit merek tertentu.'
+  },
+  {
+    mode: 'rab',
+    icon: 'hard-hat',
+    name: MODE_META.rab.name,
+    basis: 'Permen PUPR 8/2023',
+    includes:
+      'Pekerjaan konstruksi, biaya umum, dan keuntungan wajar; opsi estimasi jasa desain arsitektur/interior 0,15–0,35 jt/m².',
+    excludes:
+      'PPN, pembebasan atau pembelian lahan, perizinan, furniture, peralatan, dan pekerjaan di luar lingkup bangunan.'
+  },
+  {
+    mode: 'hvac',
+    icon: 'layers',
+    name: MODE_META.hvac.name,
+    basis: 'Tarif indikatif internal',
+    includes:
+      'Unit standar, material instalasi dasar, dan jasa pasang — dihitung makro per m² area yang dilayani.',
+    excludes:
+      'PPN, pekerjaan sipil/struktur, ducting berat, unit khusus, dan rincian BoQ per komponen.'
+  },
+  {
+    mode: 'maintenance',
+    icon: 'wrench',
+    name: MODE_META.maintenance.name,
+    basis: 'Tarif indikatif internal',
+    includes:
+      'Kunjungan rutin sesuai cakupan layanan dan frekuensi per bulan — dihitung makro per m² area yang dikelola.',
+    excludes:
+      'PPN, suku cadang penggantian besar, perbaikan kerusakan berat, dan pekerjaan di luar cakupan kontrak.'
+  }
+];
+---
+
+<BaseLayout
+  title="Simulasi Estimasi Proyek — Kapasitas AC, RAB & HVAC"
+  description="Hitung estimasi kapasitas AC, RAB konstruksi, instalasi HVAC, dan maintenance retainer. Hasil berupa rentang, bisa diunduh PNG & dibagikan."
+  path="/simulasi"
+  ogImage="/og/simulasi.png"
+  crumbs={crumbs}
+  jsonLd={[faqLd]}
+>
+  <PageHero
+    eyebrow="Simulasi Estimasi"
+    lines={['Estimasi awal,', 'dalam hitungan detik.']}
+    description="Hitung perkiraan kapasitas AC, RAB konstruksi, instalasi HVAC, dan maintenance retainer. Hasil berupa rentang — bukan penawaran resmi — dan langsung dapat diunduh atau dibagikan."
+    crumbs={[
+      { name: 'Beranda', href: '/' },
+      { name: 'Simulasi' }
+    ]}
+    image="/images/hero/hero-3.webp"
+    compact
+  />
+
+  <Simulator />
+
+  <!-- Cara membaca hasil -->
+  <section class="simread section-pad" id="cara-membaca">
+    <div class="container-x">
+      <div class="simread__head">
+        <div>
+          <p class="eyebrow simread__eyebrow" data-reveal="fade">Cara Membaca</p>
+          <SplitHeading as="h2" class="h2 simread__title" lines={['Membaca hasil', 'secara benar.']} />
+        </div>
+        <p class="simread__intro" data-reveal="fade">
+          Simulasi ini memberi gambaran awal untuk membantu Anda menyiapkan diskusi. Angka aktual
+          selalu memerlukan survei lapangan dan perhitungan teknis.
+        </p>
+      </div>
+      <ol class="read-grid">
+        {READ_STEPS.map((step, i) => (
+          <li class="read-card" data-reveal="fade" data-line-group>
+            <div class="read-card__art" aria-hidden="true">
+              <LineArt name={READ_ART[i] ?? 'read-1'} />
+            </div>
+            <div class="read-card__content">
+              <div class="read-card__head">
+                <span class="mono read-card__no">{step.no}</span>
+                <h3 class="read-card__title">{step.title}</h3>
+              </div>
+              <p class="read-card__text">{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Asumsi & keterbatasan -->
+  <section class="simlimits section-pad" id="asumsi">
+    <div class="simlimits__bg" aria-hidden="true"></div>
+    <div class="container-x simlimits__inner">
+      <div class="simlimits__head">
+        <div>
+          <p class="eyebrow simlimits__eyebrow" data-reveal="fade">Asumsi &amp; Batas</p>
+          <SplitHeading as="h2" class="h2 simlimits__title" lines={['Yang perlu diketahui', 'sebelum memakai angka.']} />
+        </div>
+        <p class="simlimits__intro" data-reveal="fade">
+          Empat mode simulasi memakai pendekatan estimasi makro per m². Pahami cakupan dan batasnya
+          sebelum memakai angka untuk diskusi proyek.
+        </p>
+      </div>
+
+      <div class="simlimits__grid">
+        {LIMITS.map((item, i) => (
+          <article class="limit-card" data-reveal="fade">
+            <span class="limit-card__glow" aria-hidden="true"></span>
+            <div class="limit-card__top">
+              <span class="limit-card__icon"><Icon name={item.icon} size={20} /></span>
+              <div class="limit-card__titles">
+                <h3 class="limit-card__name">{item.name}</h3>
+                <p class="mono limit-card__basis">{item.basis}</p>
+              </div>
+              <span class="mono limit-card__no">0{i + 1}</span>
+            </div>
+            <dl class="limit-card__rows">
+              <div class="limit-card__row">
+                <dt><Icon name="check" size={14} stroke={2} /><span>Mencakup</span></dt>
+                <dd>{item.includes}</dd>
+              </div>
+              <div class="limit-card__row limit-card__row--exclude">
+                <dt><Icon name="info" size={14} /><span>Belum termasuk</span></dt>
+                <dd>{item.excludes}</dd>
+              </div>
+            </dl>
+          </article>
+        ))}
+      </div>
+
+      <p class="simlimits__note" data-reveal="fade">
+        Seluruh estimasi biaya belum termasuk PPN. {RATES.disclaimer}
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="simfaq section-pad" id="faq">
+    <div class="container-x">
+      <div class="simfaq__grid">
+        <div class="simfaq__intro">
+          <p class="eyebrow simfaq__eyebrow" data-reveal="fade">Pertanyaan Umum</p>
+          <SplitHeading as="h2" class="h2 simfaq__title" lines={['Hal yang sering', 'ditanyakan.']} />
+          <p class="simfaq__desc" data-reveal="fade">
+            Belum menemukan jawaban? Konsultasikan kebutuhan Anda langsung ke tim kami melalui
+            WhatsApp.
+          </p>
+          <a href="/kontak" class="link-arrow simfaq__link">
+            Buka halaman kontak
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+        <div data-reveal="fade">
+          <Accordion items={SIM_FAQ} name="sim-faq" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaPenutup
+    eyebrow="Diskusikan Hasil"
+    lines={['Angka awal sudah ada.', 'Saatnya bicarakan detailnya.']}
+    description="Sertakan tautan atau kode simulasi Anda saat menghubungi kami. Tim akan membantu menafsirkan hasil dan menentukan langkah survei berikutnya."
+    context="hasil simulasi estimasi proyek saya"
+    showSim={false}
+  />
+</BaseLayout>
+
+<style>
+  /* ---------- Cara membaca ---------- */
+  .simread {
+    background: var(--color-surface-base);
+  }
+  .simread__head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  }
+  .simread__eyebrow {
+    color: var(--color-accent-600);
+    margin-bottom: 1.25rem;
+  }
+  .simread__title {
+    max-width: 16ch;
+  }
+  .simread__intro {
+    max-width: 44ch;
+    align-self: end;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-ink-2);
+  }
+  .read-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .read-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: clamp(1.35rem, 2.4vw, 1.9rem);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-base);
+    transition:
+      transform var(--duration-base) var(--ease-editorial),
+      border-color var(--duration-base) var(--ease-micro),
+      box-shadow var(--duration-base) var(--ease-editorial);
+  }
+  .read-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(10, 22, 40, 0.22);
+    box-shadow: 0 22px 44px -32px rgba(10, 22, 40, 0.28);
+  }
+  .read-card__art {
+    width: 132px;
+    color: var(--color-primary-900);
+    transition:
+      color var(--duration-base) var(--ease-micro),
+      transform var(--duration-base) var(--ease-editorial);
+  }
+  .read-card:hover .read-card__art {
+    color: var(--color-accent-600);
+    transform: translateY(-2px);
+  }
+  .read-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+  .read-card__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .read-card__no {
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    color: var(--color-accent-600);
+  }
+  .read-card__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+  }
+  .read-card__text {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--color-ink-2);
+  }
+  @media (min-width: 768px) {
+    .read-card {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: clamp(1.25rem, 2.4vw, 2rem);
+      padding: clamp(1.5rem, 2.6vw, 2rem);
+    }
+    .read-card__art {
+      width: clamp(122px, 11vw, 152px);
+      flex-shrink: 0;
+    }
+    .read-card__content {
+      padding-top: 0.2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .simread__head {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+    }
+    .read-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* ---------- Asumsi & keterbatasan ---------- */
+  .simlimits {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-primary-900);
+    color: #ffffff;
+  }
+  .simlimits__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 55% 65% at 88% 6%, rgba(0, 82, 204, 0.38), transparent 66%),
+      radial-gradient(ellipse 42% 52% at 4% 96%, rgba(197, 160, 89, 0.13), transparent 70%),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 96px);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.55) 62%, transparent);
+  }
+  .simlimits__inner {
+    position: relative;
+    z-index: 1;
+  }
+  .simlimits__head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .simlimits__eyebrow {
+    color: var(--color-prestige-500);
+    margin-bottom: 1.25rem;
+  }
+  .simlimits__title {
+    max-width: 20ch;
+    color: #ffffff;
+  }
+  .simlimits__intro {
+    align-self: end;
+    max-width: 44ch;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.68);
+  }
+  .simlimits__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .limit-card {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1.35rem, 2.4vw, 1.85rem);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025) 58%, rgba(0, 82, 204, 0.14));
+    transition:
+      transform var(--duration-base) var(--ease-editorial),
+      border-color var(--duration-base) var(--ease-micro);
+  }
+  .limit-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-prestige-500), rgba(197, 160, 89, 0));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-editorial);
+  }
+  .limit-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(197, 160, 89, 0.45);
+  }
+  .limit-card:hover::before {
+    transform: scaleX(1);
+  }
+  .limit-card__glow {
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 180px;
+    height: 180px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(0, 82, 204, 0.45), transparent 68%);
+    opacity: 0.5;
+    transition: opacity var(--duration-base) var(--ease-micro);
+    pointer-events: none;
+  }
+  .limit-card:hover .limit-card__glow {
+    opacity: 1;
+  }
+  .limit-card__top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .limit-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    border: 1px solid rgba(197, 160, 89, 0.32);
+    background: rgba(197, 160, 89, 0.14);
+    color: var(--color-prestige-500);
+    transition:
+      background-color var(--duration-base) var(--ease-micro),
+      border-color var(--duration-base) var(--ease-micro),
+      color var(--duration-base) var(--ease-micro),
+      transform var(--duration-base) var(--ease-editorial);
+  }
+  .limit-card:hover .limit-card__icon {
+    background: var(--color-prestige-500);
+    border-color: var(--color-prestige-500);
+    color: var(--color-primary-900);
+    transform: rotate(-6deg) scale(1.05);
+  }
+  .limit-card__titles {
+    min-width: 0;
+  }
+  .limit-card__name {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+  }
+  .limit-card__basis {
+    margin-top: 0.2rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-prestige-500);
+  }
+  .limit-card__no {
+    margin-left: auto;
+    align-self: flex-start;
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.35);
+  }
+  .limit-card__rows {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    margin: 0;
+  }
+  .limit-card__row dt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+  }
+  .limit-card__row dt :global(svg) {
+    color: var(--color-energy-500);
+  }
+  .limit-card__row--exclude dt :global(svg) {
+    color: var(--color-prestige-500);
+  }
+  .limit-card__row dd {
+    margin: 0.3rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.68);
+  }
+  .simlimits__note {
+    margin-top: 1.5rem;
+    max-width: 80ch;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.55);
+  }
+  @media (min-width: 760px) {
+    .simlimits__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .simlimits__head {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: end;
+      gap: 3rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .read-card,
+    .read-card__art,
+    .limit-card,
+    .limit-card::before,
+    .limit-card__glow,
+    .limit-card__icon {
+      transition: none;
+    }
+  }
+
+  /* ---------- FAQ ---------- */
+  .simfaq {
+    background: var(--color-surface-base);
+  }
+  .simfaq__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .simfaq__eyebrow {
+    color: var(--color-accent-600);
+    margin-bottom: 1.25rem;
+  }
+  .simfaq__title {
+    max-width: 14ch;
+  }
+  .simfaq__desc {
+    margin-top: 1.1rem;
+    max-width: 36ch;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-ink-2);
+  }
+  .simfaq__link {
+    margin-top: 1.25rem;
+  }
+  @media (min-width: 1024px) {
+    .simfaq__grid {
+      grid-template-columns: 0.8fr 1.2fr;
+    }
+    .simfaq__intro {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+</style>

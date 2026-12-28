@@ -1,0 +1,208 @@
+---
+import SplitHeading from '@/components/ui/SplitHeading.astro';
+
+interface Step {
+  no: string;
+  title: string;
+  text: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  titleLines: string[];
+  intro?: string;
+  steps: Step[];
+  id?: string;
+  tone?: 'base' | 'muted';
+}
+
+const {
+  eyebrow = 'Cara Kerja',
+  titleLines,
+  intro,
+  steps,
+  id = 'proses',
+  tone = 'base'
+} = Astro.props;
+---
+
+<section class:list={['process-timeline section-pad', tone === 'muted' && 'process-timeline--muted']} id={id}>
+  <div class="container-x">
+    <div class="process-timeline__grid">
+      <div class="process-timeline__head">
+        <p class="eyebrow process-timeline__eyebrow" data-reveal="fade">{eyebrow}</p>
+        <SplitHeading as="h2" class="h2 process-timeline__title" lines={titleLines} />
+        {intro && <p class="process-timeline__intro" data-reveal="fade">{intro}</p>}
+      </div>
+
+      <div class="timeline" data-timeline>
+        <span class="timeline__track" aria-hidden="true">
+          <span class="timeline__fill" data-timeline-fill></span>
+        </span>
+        <ol class="timeline__list">
+          {steps.map((step) => (
+            <li class="timeline__step" data-timeline-step>
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__body">
+                <span class="mono timeline__no">{step.no}</span>
+                <h3 class="timeline__title">{step.title}</h3>
+                <p class="timeline__text">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process-timeline {
+    background: var(--color-surface-base);
+  }
+  .process-timeline--muted {
+    background: var(--color-surface-muted);
+  }
+  .process-timeline__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+  .process-timeline__eyebrow {
+    color: var(--color-accent-600);
+    margin-bottom: 1.25rem;
+  }
+  .process-timeline__title {
+    max-width: 14ch;
+  }
+  .process-timeline__intro {
+    margin-top: 1.25rem;
+    max-width: 42ch;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-ink-2);
+  }
+  .timeline {
+    position: relative;
+    padding-left: 0;
+  }
+  .timeline__track {
+    position: absolute;
+    left: 7px;
+    top: 12px;
+    bottom: 16px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--color-hairline);
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .timeline__fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, var(--color-accent-600), var(--color-prestige-500));
+    transform-origin: top;
+    transform: scaleY(1);
+  }
+  :global(html.js) .timeline__fill {
+    transform: scaleY(0);
+  }
+  .timeline__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .timeline__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 16px 1fr;
+    column-gap: 1.35rem;
+    padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  }
+  .timeline__step:last-child {
+    padding-bottom: 0;
+  }
+  .timeline__dot {
+    position: relative;
+    z-index: 1;
+    width: 16px;
+    height: 16px;
+    margin-top: 0.3rem;
+    border-radius: 9999px;
+    border: 2px solid #c7ccd6;
+    background: var(--color-surface-base);
+    transition:
+      background-color var(--duration-base) var(--ease-micro),
+      border-color var(--duration-base) var(--ease-micro),
+      box-shadow var(--duration-base) var(--ease-editorial),
+      transform var(--duration-base) var(--ease-editorial);
+  }
+  .process-timeline--muted .timeline__dot {
+    background: var(--color-surface-muted);
+  }
+  .timeline__step.is-active .timeline__dot {
+    background: var(--color-accent-600);
+    border-color: var(--color-accent-600);
+    box-shadow: 0 0 0 5px rgba(0, 82, 204, 0.15);
+    transform: scale(1.1);
+  }
+  .timeline__body {
+    min-width: 0;
+  }
+  .timeline__no {
+    display: block;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    color: var(--color-ink-2);
+    transition: color var(--duration-base) var(--ease-micro);
+  }
+  .timeline__title {
+    margin-top: 0.35rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    color: var(--color-ink-2);
+    transition: color var(--duration-base) var(--ease-micro);
+  }
+  .timeline__text {
+    margin-top: 0.5rem;
+    max-width: 54ch;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-ink-2);
+  }
+  .timeline__step.is-active .timeline__no {
+    color: var(--color-prestige-500);
+  }
+  .timeline__step.is-active .timeline__title {
+    color: var(--color-ink);
+  }
+  @media (min-width: 1024px) {
+    .process-timeline__grid {
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: clamp(2.5rem, 5vw, 5rem);
+    }
+    .process-timeline__head {
+      position: sticky;
+      top: 7rem;
+    }
+    .timeline__step {
+      column-gap: 1.75rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .timeline__dot,
+    .timeline__no,
+    .timeline__title {
+      transition: none;
+    }
+    .timeline__step .timeline__dot {
+      background: var(--color-accent-600);
+      border-color: var(--color-accent-600);
+    }
+  }
+</style>

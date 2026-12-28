@@ -1,0 +1,193 @@
+---
+import Button from '@/components/ui/Button.astro';
+import SplitHeading from '@/components/ui/SplitHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { MODES } from '@/features/simulator/urlState';
+import { MODE_META } from '@/data/rates';
+
+const modeIcons: Record<string, string> = {
+  ac: 'wind',
+  rab: 'building',
+  hvac: 'layers',
+  maintenance: 'wrench'
+};
+---
+
+<section class="sim-teaser" id="simulasi">
+  <div class="sim-teaser__bg" aria-hidden="true">
+    <img src="/images/sections/simulasi-bg.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+  </div>
+  <div class="container-x sim-teaser__inner">
+    <div class="sim-teaser__copy">
+      <p class="eyebrow sim-teaser__eyebrow" data-reveal="fade">04 &mdash; Simulasi Estimasi</p>
+      <SplitHeading
+        as="h2"
+        class="h2 sim-teaser__title"
+        lines={['Estimasi awal dalam', 'hitungan detik.']}
+      />
+      <p class="sim-teaser__desc" data-reveal="fade">
+        Empat mode kalkulator untuk memberi gambaran awal sebelum survei: kapasitas AC, RAB
+        konstruksi, instalasi HVAC, dan maintenance retainer. Hasil berupa rentang &mdash; bukan
+        penawaran resmi.
+      </p>
+      <div class="sim-teaser__cta" data-reveal="fade">
+        <Button href="/simulasi" variant="white" size="lg" arrow="right">Buka Simulasi Estimasi</Button>
+        <a href="/simulasi" class="link-arrow link-arrow--light">
+          Cara membaca hasil
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+    </div>
+
+    <ul class="sim-modes" data-reveal="fade">
+      {MODES.map((m, i) => (
+        <li class="sim-mode">
+          <a href={`/simulasi?mode=${m}`} class="sim-mode__link">
+            <span class="mono sim-mode__no">{String(i + 1).padStart(2, '0')}</span>
+            <span class="sim-mode__icon"><Icon name={modeIcons[m]} size={20} /></span>
+            <span class="sim-mode__body">
+              <span class="sim-mode__name">{MODE_META[m].name}</span>
+              <span class="sim-mode__desc">{MODE_META[m].description}</span>
+            </span>
+            <Icon name="arrow-ne" size={18} class="sim-mode__arrow" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .sim-teaser {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-primary-900);
+    color: #ffffff;
+    padding-block: clamp(5rem, 10vw, 9rem);
+  }
+  .sim-teaser__bg {
+    position: absolute;
+    inset: 0;
+  }
+  .sim-teaser__bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.24;
+  }
+  .sim-teaser__bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(80% 90% at 12% 20%, rgba(10, 22, 40, 0.94) 0%, rgba(10, 22, 40, 0.6) 55%, rgba(10, 22, 40, 0.86) 100%),
+      linear-gradient(180deg, rgba(10, 22, 40, 0.3), rgba(10, 22, 40, 0.8));
+  }
+  .sim-teaser__inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .sim-teaser__eyebrow {
+    color: var(--color-prestige-500);
+    margin-bottom: 1.25rem;
+  }
+  .sim-teaser__title {
+    max-width: 14ch;
+  }
+  .sim-teaser__desc {
+    margin-top: 1.5rem;
+    max-width: 46ch;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.76);
+  }
+  .sim-teaser__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  .sim-modes {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--color-hairline-light);
+  }
+  .sim-mode {
+    border-bottom: 1px solid var(--color-hairline-light);
+  }
+  .sim-mode__link {
+    display: grid;
+    grid-template-columns: 2rem 2.75rem 1fr 1.25rem;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1.15rem 0.25rem 1.15rem 0;
+    color: #ffffff;
+    text-decoration: none;
+    transition:
+      padding-left var(--duration-base) var(--ease-editorial),
+      background-color var(--duration-base) var(--ease-micro);
+  }
+  .sim-mode__link:hover {
+    padding-left: 0.75rem;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .sim-mode__no {
+    font-size: 0.6875rem;
+    color: var(--color-prestige-500);
+  }
+  .sim-mode__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+  .sim-mode__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+  .sim-mode__name {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .sim-mode__desc {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.62);
+  }
+  .sim-mode__arrow {
+    color: rgba(255, 255, 255, 0.4);
+    transition:
+      transform var(--duration-base) var(--ease-editorial),
+      color var(--duration-base);
+  }
+  .sim-mode__link:hover .sim-mode__arrow {
+    color: #fff;
+    transform: translate(3px, -3px);
+  }
+  @media (min-width: 1024px) {
+    .sim-teaser__inner {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+    .sim-mode__link {
+      grid-template-columns: 2.25rem 2.75rem 1fr 1.25rem;
+      gap: 1rem;
+      padding-block: 1.4rem;
+    }
+  }
+</style>

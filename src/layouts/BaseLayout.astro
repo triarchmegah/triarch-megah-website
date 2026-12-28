@@ -1,0 +1,80 @@
+---
+import '@/styles/global.css';
+import BaseHead from '@/components/seo/BaseHead.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import ChatWidget from '@/features/chatbot/ChatWidget.astro';
+import type { Crumb } from '@/lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  crumbs?: Crumb[];
+  jsonLd?: object[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  path,
+  ogImage = '/og/default.png',
+  ogType = 'website',
+  crumbs,
+  jsonLd = [],
+  noindex = false
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <BaseHead
+      title={title}
+      description={description}
+      path={path}
+      ogImage={ogImage}
+      ogType={ogType}
+      crumbs={crumbs}
+      jsonLd={jsonLd}
+      noindex={noindex}
+    />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        window.setTimeout(function () {
+          if (!d.classList.contains('motion-ready')) d.classList.remove('js');
+        }, 2500);
+        window.setTimeout(function () {
+          d.classList.add('is-loaded');
+        }, 1600);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+    <div class="intro-overlay" aria-hidden="true"></div>
+    <Header />
+    <main id="konten" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <ChatWidget />
+    <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+      import { initMotion } from '@/lib/motion';
+      import { initInteractions } from '@/lib/interactions';
+
+      initMotion();
+      initInteractions();
+      requestAnimationFrame(() => {
+        document.documentElement.classList.add('is-loaded');
+      });
+    </script>
+  </body>
+</html>

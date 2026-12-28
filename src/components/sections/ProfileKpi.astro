@@ -1,0 +1,204 @@
+---
+import SplitHeading from '@/components/ui/SplitHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { PROFILE_PARAGRAPHS } from '@/data/about';
+import { SITE } from '@/data/site';
+---
+
+<section class="profile section-pad" id="profil">
+  <div class="container-x">
+    <div class="profile__grid">
+      <div class="profile__copy">
+        <p class="eyebrow profile__eyebrow" data-reveal="fade">01 &mdash; Profil Perusahaan</p>
+        <SplitHeading
+          as="h2"
+          class="h2 profile__title"
+          lines={['Sinergi tiga keahlian,', 'satu pintu eksekusi.']}
+        />
+        <p class="lead profile__lead" data-reveal="fade">{PROFILE_PARAGRAPHS[1]}</p>
+        <p class="profile__text" data-reveal="fade">{PROFILE_PARAGRAPHS[0]}</p>
+        <a href="/tentang-kami" class="link-arrow profile__link" data-reveal="fade">
+          Selengkapnya tentang kami
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="profile__side">
+        <div class="kpi-grid" data-reveal="fade">
+          {SITE.kpi.map((kpi) => (
+            <div class="kpi">
+              <p class="kpi__value">
+                <span class="mono" data-counter={kpi.value}>{kpi.value}</span><span class="kpi__suffix">{kpi.suffix}</span>
+              </p>
+              <p class="kpi__label">{kpi.label}</p>
+            </div>
+          ))}
+        </div>
+        <div class="profile__sectors" data-reveal="fade">
+          <p class="eyebrow profile__sectors-label">Sektor yang dilayani</p>
+          <div class="profile__pills">
+            <span class="chip">Residensial</span>
+            <span class="chip">Komersial &amp; Perkantoran</span>
+            <span class="chip">Fasilitas Industri</span>
+          </div>
+        </div>
+        <div class="profile__quote" data-reveal="fade">
+          <span class="profile__quote-mark" aria-hidden="true">&ldquo;</span>
+          <p>{SITE.tagline}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .profile__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+  .profile__eyebrow {
+    color: var(--color-accent-600);
+    margin-bottom: 1.25rem;
+  }
+  .profile__title {
+    max-width: 18ch;
+  }
+  .profile__lead {
+    margin-top: 1.6rem;
+    max-width: 52ch;
+  }
+  .profile__text {
+    margin-top: 1rem;
+    max-width: 52ch;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-ink-2);
+  }
+  .profile__link {
+    margin-top: 1.75rem;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--color-hairline);
+  }
+  .kpi {
+    position: relative;
+    padding: 1.5rem 1.35rem;
+  }
+  .kpi:first-child {
+    padding-left: 0;
+  }
+  .kpi:last-child {
+    padding-right: 0;
+  }
+  .kpi:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    right: 0;
+    width: 1px;
+    background: var(--color-hairline);
+  }
+  .kpi__value {
+    display: flex;
+    align-items: baseline;
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 5.5vw, 5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--color-primary-900);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi__value .mono {
+    font-family: inherit;
+  }
+  .kpi__suffix {
+    color: var(--color-prestige-500);
+  }
+  .kpi__label {
+    margin-top: 0.85rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--color-ink-2);
+    max-width: 12ch;
+  }
+  .profile__sectors {
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-hairline);
+  }
+  .profile__sectors-label {
+    color: var(--color-ink-2);
+    margin-bottom: 0.85rem;
+  }
+  .profile__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .profile__quote {
+    display: flex;
+    gap: 0.9rem;
+    margin-top: 2.25rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-surface-muted);
+    border-radius: var(--radius-md);
+  }
+  .profile__quote-mark {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    line-height: 0.9;
+    color: var(--color-prestige-500);
+  }
+  .profile__quote p {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-primary-900);
+  }
+  @media (max-width: 560px) {
+    .kpi-grid {
+      grid-template-columns: 1fr;
+    }
+    .kpi {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--color-hairline);
+    }
+    .kpi:not(:last-child)::after {
+      display: none;
+    }
+    .kpi:last-child {
+      border-bottom: 0;
+    }
+    .kpi__value {
+      font-size: 2.5rem;
+    }
+    .kpi__label {
+      margin-top: 0;
+      text-align: right;
+      max-width: none;
+    }
+  }
+  @media (min-width: 1024px) {
+    .profile__grid {
+      grid-template-columns: 5fr 7fr;
+      align-items: start;
+    }
+    .profile__copy {
+      position: sticky;
+      top: 7rem;
+    }
+    .profile__side {
+      padding-top: 2.5rem;
+    }
+  }
+</style>

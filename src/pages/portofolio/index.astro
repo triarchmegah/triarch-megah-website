@@ -1,0 +1,172 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import PortfolioExplorer from '@/components/portfolio/PortfolioExplorer.astro';
+import Gallery from '@/components/portfolio/Gallery.astro';
+import CtaPenutup from '@/components/sections/CtaPenutup.astro';
+import { projectListLd } from '@/lib/seo';
+import { GALLERY } from '@/data/gallery';
+
+const entries = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+const projects = entries.map((entry) => ({
+  slug: entry.id,
+  title: entry.data.title,
+  order: entry.data.order,
+  category: entry.data.category,
+  categoryLabel: entry.data.categoryLabel,
+  location: entry.data.location,
+  locationNote: entry.data.locationNote,
+  summary: entry.data.summary,
+  cover: entry.data.cover,
+  coverAlt: entry.data.coverAlt
+}));
+
+const crumbs = [
+  { name: 'Beranda', path: '/' },
+  { name: 'Portofolio', path: '/portofolio' }
+];
+---
+
+<BaseLayout
+  title="Portofolio Proyek — PT TriArch Megah Indonesia"
+  description="Dokumentasi proyek HVAC-R, arsitektur, dan desain interior yang ditangani founder PT TriArch Megah Indonesia di Karawang, Cikarang, dan Jakarta."
+  path="/portofolio"
+  ogImage="/og/portofolio.png"
+  crumbs={crumbs}
+  jsonLd={[projectListLd(entries.map((e) => ({ title: e.data.title, slug: e.id })))]}
+>
+  <PageHero
+    eyebrow="Portofolio"
+    lines={['Rekam jejak proyek', 'yang ditangani founder.']}
+    description="Dokumentasi pekerjaan lapangan dan perancangan yang ditangani founder PT TriArch Megah Indonesia bersama tim — dari clean room hingga desain interior."
+    crumbs={[
+      { name: 'Beranda', href: '/' },
+      { name: 'Portofolio' }
+    ]}
+    image="/images/portfolio/instalasi-ducting-clean-room-karawang/1.webp"
+  >
+    <p class="pf-hero-note">
+      <span class="mono">5</span> proyek terdokumentasi
+      <span class="pf-hero-dot" aria-hidden="true"></span>
+      <span class="mono">{String(GALLERY.length).padStart(2, '0')}</span> foto dokumentasi lain
+    </p>
+  </PageHero>
+
+  <section class="pf-section" id="proyek">
+    <div class="container-x">
+      <div class="pf-section__head">
+        <div>
+          <p class="eyebrow pf-section__eyebrow" data-reveal="fade">Proyek Terdokumentasi</p>
+          <h2 class="h2 pf-section__title" data-reveal="fade">Proyek yang tercatat.</h2>
+        </div>
+        <p class="pf-section__note" data-reveal="fade">
+          Informasi lokasi dan deskriptor mengikuti dokumentasi yang tersedia.
+        </p>
+      </div>
+      <PortfolioExplorer projects={projects} />
+    </div>
+  </section>
+
+  <section class="galeri section-pad" id="galeri">
+    <div class="container-x">
+      <div class="galeri__head">
+        <div>
+          <p class="eyebrow galeri__eyebrow" data-reveal="fade">Galeri Dokumentasi Lain</p>
+          <h2 class="h2 galeri__title" data-reveal="fade">Potret pekerjaan lapangan.</h2>
+        </div>
+        <p class="galeri__intro" data-reveal="fade">
+          Dua belas foto dokumentasi konstruksi, ducting, perpipaan, pemodelan 3D, dan troubleshooting
+          sistem tata udara. Pilih foto untuk melihat versi besar.
+        </p>
+      </div>
+      <Gallery />
+    </div>
+  </section>
+
+  <CtaPenutup
+    eyebrow="Proyek Anda Berikutnya"
+    lines={['Membutuhkan penanganan', 'serupa?']}
+    description="Sampaikan lingkup pekerjaan dan lokasi proyek Anda. Tim kami akan membantu menilai pendekatan teknis yang sesuai."
+    context="proyek yang mirip dengan portofolio PT TriArch Megah Indonesia"
+  />
+</BaseLayout>
+
+<style>
+  .pf-hero-note {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+    padding: 0.55rem 0.95rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .pf-hero-note .mono {
+    color: var(--color-prestige-500);
+    font-weight: 600;
+  }
+  .pf-hero-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.4);
+  }
+  .pf-section {
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+  }
+  .pf-section__head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .pf-section__eyebrow {
+    color: var(--color-accent-600);
+    margin-bottom: 1.25rem;
+  }
+  .pf-section__title {
+    max-width: 16ch;
+  }
+  .pf-section__note {
+    max-width: 42ch;
+    align-self: end;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-ink-2);
+  }
+  .galeri {
+    background: var(--color-surface-muted);
+  }
+  .galeri__head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .galeri__eyebrow {
+    color: var(--color-accent-600);
+    margin-bottom: 1.25rem;
+  }
+  .galeri__title {
+    max-width: 16ch;
+  }
+  .galeri__intro {
+    max-width: 44ch;
+    align-self: end;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-ink-2);
+  }
+  @media (min-width: 1024px) {
+    .pf-section__head,
+    .galeri__head {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+    }
+  }
+</style>

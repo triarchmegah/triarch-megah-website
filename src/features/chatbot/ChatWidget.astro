@@ -1,0 +1,125 @@
+---
+// Tombol peluncur TriArch Assistant. Panel & logika dimuat lazy (dynamic import) saat dibutuhkan.
+---
+
+<div id="chat-root"></div>
+<button
+  type="button"
+  id="chat-launcher"
+  class="chat-fab"
+  aria-label="Buka TriArch Assistant"
+  aria-haspopup="dialog"
+  aria-controls="chat-panel"
+  aria-expanded="false"
+>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    <path d="M8 9h8"></path>
+    <path d="M8 13h5"></path>
+  </svg>
+  <span class="chat-fab__dot" aria-hidden="true"></span>
+</button>
+
+<style>
+  .chat-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 170;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 9999px;
+    border: 0;
+    background: var(--color-accent-600);
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 14px 34px rgba(0, 40, 110, 0.4);
+    transition:
+      transform 0.35s var(--ease-editorial),
+      background-color var(--duration-fast) var(--ease-micro),
+      opacity var(--duration-fast) var(--ease-micro);
+  }
+  .chat-fab:hover {
+    background: var(--color-accent-700);
+    transform: translateY(-2px);
+  }
+  .chat-fab[aria-hidden='true'] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .chat-fab__dot {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 11px;
+    height: 11px;
+    border-radius: 9999px;
+    background: var(--color-energy-500);
+    border: 2px solid #ffffff;
+  }
+  @media (max-width: 639px) {
+    .chat-fab {
+      right: 16px;
+      bottom: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chat-fab {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  type ChatUi = typeof import('@/features/chatbot/ui');
+  let mod: ChatUi | null = null;
+  let loading: Promise<ChatUi> | null = null;
+
+  function loadUi(): Promise<ChatUi> {
+    if (!mod) {
+      loading = import('@/features/chatbot/ui').then((m) => {
+        mod = m;
+        return m;
+      });
+    }
+    return loading ?? Promise.resolve(mod as ChatUi);
+  }
+
+  const fab = document.getElementById('chat-launcher') as HTMLButtonElement | null;
+  if (fab) {
+    fab.addEventListener('click', async () => {
+      if (fab.getAttribute('aria-busy') === 'true') return;
+      fab.setAttribute('aria-busy', 'true');
+      try {
+        const ui = await loadUi();
+        ui.openChat();
+      } catch (error) {
+        console.warn('[chat] gagal memuat asisten virtual.', error);
+      } finally {
+        fab.removeAttribute('aria-busy');
+      }
+    });
+
+    /* Pramuat saat pointer/fokus pertama atau saat idle — tidak saat halaman awal dimuat. */
+    const prefetch = () => {
+      loadUi().catch(() => {});
+    };
+    fab.addEventListener('pointerenter', prefetch, { once: true });
+    fab.addEventListener('focus', prefetch, { once: true });
+    const idle = () => {
+      const w = window as unknown as {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void;
+      };
+      if (typeof w.requestIdleCallback === 'function') {
+        w.requestIdleCallback(prefetch, { timeout: 3000 });
+      } else {
+        window.setTimeout(prefetch, 2200);
+      }
+    };
+    if (document.readyState === 'complete') idle();
+    else window.addEventListener('load', idle, { once: true });
+  }
+</script>

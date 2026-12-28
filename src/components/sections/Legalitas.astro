@@ -1,0 +1,302 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import SplitHeading from '@/components/ui/SplitHeading.astro';
+import { SITE } from '@/data/site';
+---
+
+<section class="legal section-pad" id="legalitas">
+  <div class="container-x">
+    <div class="legal__head">
+      <div>
+        <p class="eyebrow legal__eyebrow" data-reveal="fade">Legalitas</p>
+        <SplitHeading
+          as="h2"
+          class="h2 legal__title"
+          lines={['Badan hukum yang jelas,', 'siap untuk kerja sama.']}
+        />
+      </div>
+      <div class="legal__aside" data-reveal="fade">
+        <p class="legal__desc">
+          PT TriArch Megah Indonesia beroperasi sebagai badan hukum Perseroan Terbatas. NIB dan
+          SK PT telah tersedia &mdash; legalitas usaha lengkap dan aman untuk kebutuhan kerja sama
+          proyek.
+        </p>
+        <div class="legal__trust">
+          <span class="legal__badge">
+            <Icon name="check" size={15} stroke={2.2} />
+            NIB tersedia
+          </span>
+          <span class="legal__badge">
+            <Icon name="check" size={15} stroke={2.2} />
+            SK PT tersedia
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="legal__cert" data-reveal="fade" data-line-group>
+      <div class="legal__seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" data-line-draw focusable="false">
+          <path d="M32 6 54 14v17c0 13-9.5 22.5-22 27C19.5 53.5 10 44 10 31V14L32 6Z" />
+          <path d="m22 32 7 7 14-15" />
+          <circle cx="32" cy="14" r="2.2" data-static />
+        </svg>
+      </div>
+      <div class="legal__cert-main">
+        <p class="mono legal__cert-kicker">Pengesahan Badan Hukum</p>
+        <p class="legal__cert-label">Nomor AHU</p>
+        <p class="legal__ahu" set:html={SITE.ahu.replace(/\./g, '.<wbr>').replace('-', '-<wbr>')} />
+      </div>
+      <p class="legal__cert-note">
+        Surat Keputusan Menteri Hukum Republik Indonesia atas pendirian PT TriArch Megah
+        Indonesia.
+      </p>
+    </div>
+
+    <dl class="legal__facts">
+      {SITE.legal.map((row, i) => (
+        <div class="legal__fact" data-reveal="fade">
+          <dt>
+            <span class="mono legal__fact-no">{String(i + 1).padStart(2, '0')}</span>
+            <span class="legal__fact-label">{row.label}</span>
+          </dt>
+          <dd>{row.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .legal {
+    background: var(--color-surface-base);
+  }
+  .legal__head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 4vw, 2.75rem);
+  }
+  .legal__eyebrow {
+    color: var(--color-accent-600);
+    margin-bottom: 1.25rem;
+  }
+  .legal__title {
+    max-width: 17ch;
+  }
+  .legal__aside {
+    align-self: end;
+    max-width: 46ch;
+  }
+  .legal__desc {
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    color: var(--color-ink-2);
+  }
+  .legal__trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 1.25rem;
+  }
+  .legal__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 36px;
+    padding: 0.4rem 0.85rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-hairline);
+    background: var(--color-surface-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .legal__badge :global(svg) {
+    color: var(--color-energy-500);
+  }
+  .legal__cert {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding: clamp(1.35rem, 2.8vw, 2.25rem);
+    border: 1px solid var(--color-hairline);
+    border-top: 2px solid var(--color-prestige-500);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-muted);
+  }
+  .legal__seal {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    border: 1px solid rgba(197, 160, 89, 0.5);
+    background: var(--color-surface-base);
+    color: var(--color-prestige-500);
+  }
+  .legal__seal::before,
+  .legal__seal::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 9999px;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    animation: legal-pulse 3.6s var(--ease-editorial) infinite;
+    pointer-events: none;
+  }
+  .legal__seal::after {
+    animation-delay: 1.8s;
+  }
+  @keyframes legal-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    100% {
+      transform: scale(1.55);
+      opacity: 0;
+    }
+  }
+  .legal__seal svg {
+    width: 34px;
+    height: 34px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .legal__seal circle {
+    fill: currentColor;
+    stroke: none;
+  }
+  .legal__cert-main {
+    min-width: 0;
+  }
+  .legal__cert-kicker {
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-prestige-500);
+  }
+  .legal__cert-label {
+    margin-top: 0.85rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+  }
+  .legal__ahu {
+    margin-top: 0.3rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.7vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--color-primary-900);
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .legal__cert-note {
+    max-width: 30ch;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: var(--color-ink-2);
+  }
+  .legal__facts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.1rem 2rem;
+    margin: clamp(1.75rem, 3vw, 2.5rem) 0 0;
+  }
+  .legal__fact {
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-hairline);
+    transition: border-color var(--duration-base) var(--ease-micro);
+  }
+  .legal__fact:hover {
+    border-color: rgba(10, 22, 40, 0.3);
+  }
+  .legal__fact dt {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+  }
+  .legal__fact-no {
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    color: var(--color-prestige-500);
+  }
+  .legal__fact-label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+  }
+  .legal__fact dd {
+    margin: 0.45rem 0 0;
+    padding-left: 1.45rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+  @media (max-width: 639px) {
+    .legal__cert {
+      gap: 0.9rem;
+      padding: 1.15rem;
+    }
+    .legal__seal {
+      width: 56px;
+      height: 56px;
+    }
+    .legal__seal svg {
+      width: 28px;
+      height: 28px;
+    }
+    .legal__ahu {
+      font-size: 1.2rem;
+    }
+    .legal__fact dd {
+      padding-left: 0;
+    }
+  }
+  @media (min-width: 640px) {
+    .legal__facts {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .legal__head {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: end;
+      gap: 3rem;
+    }
+    .legal__cert {
+      display: grid;
+      grid-template-columns: auto 1fr minmax(200px, 28ch);
+      align-items: center;
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
+    .legal__facts {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .legal__seal::before,
+    .legal__seal::after {
+      animation: none;
+      opacity: 0;
+    }
+    .legal__fact {
+      transition: none;
+    }
+  }
+</style>

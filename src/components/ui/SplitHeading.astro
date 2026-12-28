@@ -1,0 +1,18 @@
+---
+interface Props {
+  lines: string[];
+  as?: 'h1' | 'h2' | 'h3' | 'p' | 'div';
+  class?: string;
+  reveal?: boolean;
+}
+
+const { lines, as: Tag = 'h2', class: className = '', reveal = true } = Astro.props;
+---
+
+<Tag class:list={[className, reveal && 'reveal-lines']}>
+  {lines.map((line) => (
+    <span class="line-mask">
+      <span class="line-inner" set:html={line} />
+    </span>
+  ))}
+</Tag>

@@ -1,0 +1,164 @@
+---
+import ProjectCard from './ProjectCard.astro';
+
+interface Project {
+  slug: string;
+  title: string;
+  order: number;
+  category: 'hvac' | 'arsitektur';
+  categoryLabel: string;
+  location: string;
+  locationNote?: string;
+  summary: string;
+  cover: string;
+  coverAlt: string;
+}
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+
+const filters = [
+  { id: 'all', label: 'Semua', count: projects.length },
+  { id: 'hvac', label: 'HVAC-R & ME', count: projects.filter((p) => p.category === 'hvac').length },
+  { id: 'arsitektur', label: 'Arsitektur & Interior', count: projects.filter((p) => p.category === 'arsitektur').length }
+];
+---
+
+<div class="explorer" data-explorer data-total={projects.length}>
+  <div class="explorer__bar">
+    <div class="explorer__filters" role="group" aria-label="Filter kategori proyek">
+      {filters.map((f, i) => (
+        <button
+          type="button"
+          class="chip explorer__chip"
+          data-filter={f.id}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+        >
+          <span>{f.label}</span>
+          <span class="mono explorer__count">{String(f.count).padStart(2, '0')}</span>
+        </button>
+      ))}
+    </div>
+    <p class="explorer__status mono" data-explorer-status aria-live="polite">
+      Menampilkan {String(projects.length).padStart(2, '0')} proyek
+    </p>
+  </div>
+
+  <div class="explorer__grid" data-explorer-grid>
+    {projects.map((p, i) => (
+      <ProjectCard project={p} eager={i < 2} />
+    ))}
+  </div>
+
+  <p class="explorer__empty" data-explorer-empty hidden>
+    Belum ada proyek pada kategori ini.
+  </p>
+</div>
+
+<style>
+  .explorer__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin-bottom: 1.75rem;
+  }
+  .explorer__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .explorer__chip {
+    min-height: 38px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.8125rem;
+    background: var(--color-surface-base);
+  }
+  .explorer__count {
+    font-size: 0.625rem;
+    opacity: 0.7;
+  }
+  .explorer__chip[aria-pressed='true'] {
+    background: var(--color-primary-900);
+    border-color: var(--color-primary-900);
+    color: #ffffff;
+  }
+  .explorer__chip[aria-pressed='true'] .explorer__count {
+    opacity: 0.9;
+  }
+  .explorer__status {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+  }
+  .explorer__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .explorer__empty {
+    padding: 2.5rem 1rem;
+    text-align: center;
+    font-size: 0.9375rem;
+    color: var(--color-ink-2);
+    border: 1px dashed var(--color-hairline);
+    border-radius: var(--radius-md);
+  }
+  @media (min-width: 700px) {
+    .explorer__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1100px) {
+    .explorer__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-explorer]');
+  if (root) {
+    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-explorer-item]'));
+    const status = root.querySelector<HTMLElement>('[data-explorer-status]');
+    const empty = root.querySelector<HTMLElement>('[data-explorer-empty]');
+
+    const apply = (filter: string) => {
+      let shown = 0;
+      items.forEach((item) => {
+        const match = filter === 'all' || item.dataset.category === filter;
+        item.hidden = !match;
+        if (match) shown += 1;
+      });
+      chips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.filter === filter)));
+      if (status) {
+        status.textContent = `Menampilkan ${String(shown).padStart(2, '0')} proyek`;
+      }
+      if (empty) empty.hidden = shown !== 0;
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const filter = chip.dataset.filter || 'all';
+        apply(filter);
+        try {
+          const url = new URL(window.location.href);
+          if (filter === 'all') url.searchParams.delete('kategori');
+          else url.searchParams.set('kategori', filter);
+          history.replaceState(null, '', url);
+        } catch {
+          /* URL tidak dapat diperbarui — filter tetap berjalan */
+        }
+      });
+    });
+
+    const initial = new URLSearchParams(window.location.search).get('kategori');
+    if (initial === 'hvac' || initial === 'arsitektur') apply(initial);
+  }
+</script>

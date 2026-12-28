@@ -1,0 +1,274 @@
+---
+import SplitHeading from '@/components/ui/SplitHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  projects: {
+    slug: string;
+    title: string;
+    categoryLabel: string;
+    location: string;
+    cover: string;
+    coverAlt: string;
+  }[];
+}
+const { projects } = Astro.props;
+---
+
+<section class="portfolio-band section-pad" id="portofolio">
+  <div class="container-x">
+    <div class="portfolio-band__head">
+      <div>
+        <p class="eyebrow portfolio-band__eyebrow" data-reveal="fade">03 &mdash; Portofolio</p>
+        <SplitHeading
+          as="h2"
+          class="h2 portfolio-band__title"
+          lines={['Rekam jejak proyek', 'yang ditangani founder.']}
+        />
+      </div>
+      <div class="portfolio-band__aside" data-reveal="fade">
+        <p>
+          Dokumentasi hasil pengerjaan konstruksi, arsitektur, dan tata udara &mdash; dikerjakan oleh
+          founder PT TriArch Megah Indonesia bersama tim.
+        </p>
+        <a href="/portofolio" class="link-arrow link-arrow--light">
+          Lihat semua portofolio
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+    </div>
+
+    <div class="pf-showcase">
+      <ol class="pf-list" data-pf-list>
+        {projects.map((p, i) => (
+          <li class:list={['pf-row', i === 0 && 'is-active']} data-pf-row={i} data-reveal="fade">
+            <a href={`/portofolio/${p.slug}`} class="pf-row__link">
+              <span class="mono pf-row__no">{String(i + 1).padStart(2, '0')}</span>
+              <span class="pf-row__body">
+                <span class="pf-row__title">{p.title}</span>
+                <span class="pf-row__meta">
+                  {p.categoryLabel} &middot; {p.location}
+                </span>
+              </span>
+              <span class="pf-row__thumb" aria-hidden="true">
+                <img src={p.cover} alt="" width="160" height="120" loading="lazy" decoding="async" />
+              </span>
+              <span class="pf-row__arrow" aria-hidden="true">
+                <Icon name="arrow-ne" size={20} />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+
+      <div class="pf-preview" data-reveal="clip" aria-hidden="true">
+        {projects.map((p, i) => (
+          <figure class:list={['pf-preview__item', i === 0 && 'is-active']} data-pf-preview={i}>
+            <img src={p.cover} alt={p.coverAlt} width="1200" height="900" loading="lazy" decoding="async" />
+          </figure>
+        ))}
+        <div class="pf-preview__label">
+          <span class="mono">FOUNDER&rsquo;S TRACK RECORD</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .portfolio-band {
+    background: var(--color-surface-dark);
+    color: #ffffff;
+  }
+  .portfolio-band__head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+  }
+  .portfolio-band__eyebrow {
+    color: var(--color-prestige-500);
+    margin-bottom: 1.25rem;
+  }
+  .portfolio-band__title {
+    max-width: 16ch;
+  }
+  .portfolio-band__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    max-width: 44ch;
+    color: rgba(255, 255, 255, 0.66);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+  .pf-showcase {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .pf-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--color-hairline-light);
+  }
+  .pf-row {
+    border-bottom: 1px solid var(--color-hairline-light);
+  }
+  .pf-row__link {
+    display: grid;
+    grid-template-columns: 2rem 1fr 3.25rem 1.25rem;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.35rem 0.5rem 1.35rem 0;
+    color: #ffffff;
+    text-decoration: none;
+    transition:
+      padding-left var(--duration-base) var(--ease-editorial),
+      background-color var(--duration-base) var(--ease-micro);
+  }
+  .pf-row__no {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.42);
+  }
+  .pf-row__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+  .pf-row__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  .pf-row__meta {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.02em;
+  }
+  .pf-row__thumb {
+    display: block;
+    width: 52px;
+    height: 40px;
+    border-radius: 4px;
+    overflow: hidden;
+    opacity: 0.7;
+  }
+  .pf-row__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pf-row__arrow {
+    color: rgba(255, 255, 255, 0.35);
+    transition:
+      transform var(--duration-base) var(--ease-editorial),
+      color var(--duration-base);
+  }
+  .pf-row.is-active .pf-row__no {
+    color: var(--color-prestige-500);
+  }
+  .pf-row.is-active .pf-row__arrow,
+  .pf-row__link:hover .pf-row__arrow {
+    color: #ffffff;
+    transform: translate(4px, -4px);
+  }
+  .pf-preview {
+    position: relative;
+    display: none;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #11151c;
+  }
+  .pf-preview__item {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-editorial);
+  }
+  .pf-preview__item.is-active {
+    opacity: 1;
+  }
+  .pf-preview__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pf-preview__label {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 9999px;
+    background: rgba(11, 13, 17, 0.66);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  @media (min-width: 640px) {
+    .pf-row__link {
+      grid-template-columns: 2.5rem 1fr 4.5rem 1.5rem;
+      gap: 1.25rem;
+    }
+    .pf-row__thumb {
+      width: 72px;
+      height: 52px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .portfolio-band__head {
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: end;
+      gap: 3rem;
+    }
+    .pf-showcase {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: start;
+      gap: clamp(2.5rem, 5vw, 5rem);
+    }
+    .pf-preview {
+      display: block;
+      position: sticky;
+      top: 7rem;
+    }
+    .pf-row__thumb {
+      display: none;
+    }
+    .pf-row__link {
+      grid-template-columns: 2.5rem 1fr 1.5rem;
+      padding: 1.7rem 1rem 1.7rem 0;
+    }
+    .pf-row.is-active .pf-row__link,
+    .pf-row__link:hover {
+      padding-left: 1rem;
+      background: rgba(255, 255, 255, 0.04);
+    }
+  }
+</style>
+
+<script>
+  const list = document.querySelector<HTMLElement>('[data-pf-list]');
+  if (list) {
+    const rows = Array.from(list.querySelectorAll<HTMLElement>('[data-pf-row]'));
+    const previews = Array.from(document.querySelectorAll<HTMLElement>('[data-pf-preview]'));
+    const activate = (index: number) => {
+      rows.forEach((row, i) => row.classList.toggle('is-active', i === index));
+      previews.forEach((item, i) => item.classList.toggle('is-active', i === index));
+    };
+    rows.forEach((row, i) => {
+      const link = row.querySelector('a');
+      row.addEventListener('mouseenter', () => activate(i));
+      link?.addEventListener('focus', () => activate(i));
+      link?.addEventListener('mouseenter', () => activate(i));
+    });
+  }
+</script>

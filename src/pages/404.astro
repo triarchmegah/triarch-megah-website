@@ -1,0 +1,125 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/ui/Button.astro';
+import { waLink, buildContextMessage } from '@/lib/wa';
+
+const waHref = waLink(buildContextMessage('kebutuhan proyek saya'));
+---
+
+<BaseLayout
+  title="Halaman tidak ditemukan — PT TriArch Megah Indonesia"
+  description="Halaman yang Anda cari tidak ditemukan. Kembali ke beranda atau jelajahi layanan PT TriArch Megah Indonesia."
+  path="/404"
+  noindex
+>
+  <section class="nf">
+    <div class="nf__bg" aria-hidden="true">
+      <img src="/images/hero/hero-3.webp" alt="" width="1920" height="1080" loading="eager" decoding="async" />
+    </div>
+    <div class="container-x nf__inner">
+      <p class="eyebrow nf__eyebrow">404 &mdash; Tidak ditemukan</p>
+      <p class="nf__code" aria-hidden="true">404</p>
+      <h1 class="h1 nf__title">Halaman yang Anda cari tidak tersedia.</h1>
+      <p class="nf__desc">
+        Tautan mungkin sudah berubah atau halaman telah dipindahkan. Gunakan tautan di bawah untuk
+        melanjutkan kunjungan Anda.
+      </p>
+      <div class="nf__actions">
+        <Button href="/" variant="white" size="lg" arrow="right">Kembali ke Beranda</Button>
+        <Button href="/portofolio" variant="outline-light" size="lg">Lihat Portofolio</Button>
+      </div>
+      <ul class="nf__links">
+        <li><a href="/tentang-kami">Tentang Kami</a></li>
+        <li><a href="/layanan">Layanan</a></li>
+        <li><a href="/simulasi">Simulasi Estimasi</a></li>
+        <li><a href="/kontak">Kontak</a></li>
+        <li><a href={waHref} target="_blank" rel="noopener noreferrer" data-wa-click="404">WhatsApp</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    background: var(--color-primary-900);
+    color: #fff;
+    overflow: hidden;
+    padding-block: 8rem 4rem;
+  }
+  .nf__bg {
+    position: absolute;
+    inset: 0;
+  }
+  .nf__bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+  }
+  .nf__bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(10, 22, 40, 0.96) 0%, rgba(10, 22, 40, 0.82) 55%, rgba(10, 22, 40, 0.6) 100%),
+      linear-gradient(180deg, rgba(10, 22, 40, 0.3), rgba(10, 22, 40, 0.9));
+  }
+  .nf__inner {
+    position: relative;
+    z-index: 2;
+  }
+  .nf__eyebrow {
+    color: var(--color-prestige-500);
+    margin-bottom: 1rem;
+  }
+  .nf__code {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 18vw, 12rem);
+    font-weight: 700;
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
+    user-select: none;
+  }
+  .nf__title {
+    margin-top: 1.75rem;
+    max-width: 18ch;
+  }
+  .nf__desc {
+    margin-top: 1.25rem;
+    max-width: 50ch;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.74);
+  }
+  .nf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .nf__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 2.25rem;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid var(--color-hairline-light);
+    list-style: none;
+    max-width: 640px;
+  }
+  .nf__links a {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    transition: color var(--duration-fast);
+  }
+  .nf__links a:hover {
+    color: #fff;
+  }
+</style>

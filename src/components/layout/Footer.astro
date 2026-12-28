@@ -1,0 +1,190 @@
+---
+import { SITE } from '@/data/site';
+import { SERVICES } from '@/data/services';
+import { NAV } from '@/data/site';
+import { buildContextMessage, waLink } from '@/lib/wa';
+import Logo from '@/components/Logo.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+const year = new Date().getFullYear();
+const waHref = waLink(buildContextMessage('kebutuhan proyek saya'));
+---
+
+<footer class="site-footer">
+  <div class="container-x">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <Logo variant="light" />
+        <p class="footer__desc">
+          Perusahaan jasa konstruksi, perancangan arsitektur, desain interior, sistem pendingin
+          udara (HVAC-R), dan pemeliharaan fasilitas bangunan terpadu.
+        </p>
+        <p class="footer__addr">
+          <Icon name="map-pin" size={15} />
+          <span>{SITE.office.display}</span>
+        </p>
+      </div>
+
+      <nav class="footer__col" aria-label="Navigasi footer">
+        <p class="eyebrow footer__heading">Navigasi</p>
+        <ul class="footer__links">
+          {NAV.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Layanan footer">
+        <p class="eyebrow footer__heading">Layanan</p>
+        <ul class="footer__links">
+          {SERVICES.map((s) => (
+            <li><a href={`/layanan/${s.id}`}>{s.shortTitle}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="eyebrow footer__heading">Kontak</p>
+        <ul class="footer__links">
+          <li>
+            <a href={waHref} target="_blank" rel="noopener noreferrer" class="footer__wa" data-wa-click="footer">
+              <Icon name="whatsapp" size={16} />
+              <span class="mono">{SITE.wa.display}</span>
+            </a>
+          </li>
+          <li><a href="/kontak">Halaman Kontak</a></li>
+          <li><a href="/simulasi">Simulasi Estimasi</a></li>
+        </ul>
+        <p class="footer__note">Konsultasi layanan &amp; proyek via WhatsApp.</p>
+      </div>
+    </div>
+
+    <div class="footer__word" aria-hidden="true">
+      <svg viewBox="0 0 1000 190" preserveAspectRatio="xMidYMid meet" focusable="false" role="presentation">
+        <text x="500" y="178" text-anchor="middle" textLength="984" lengthAdjust="spacing">TRIARCH</text>
+      </svg>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; {year} PT TriArch Megah Indonesia. Hak Cipta Dilindungi Undang-Undang.</p>
+      <p class="footer__legal">{SITE.legalForm} &middot; {SITE.office.short}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    background: var(--color-surface-dark);
+    color: rgba(255, 255, 255, 0.72);
+    padding-top: clamp(4rem, 7vw, 6rem);
+    overflow: hidden;
+  }
+  .footer__top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 34ch;
+  }
+  .footer__desc {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.62);
+  }
+  .footer__addr {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .footer__addr :global(svg) {
+    color: var(--color-prestige-500);
+  }
+  .footer__heading {
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 1rem;
+  }
+  .footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .footer__links a {
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+    transition: color var(--duration-fast);
+  }
+  .footer__links a:hover {
+    color: var(--color-prestige-500);
+  }
+  .footer__wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .footer__note {
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.45);
+  }
+  .footer__word {
+    margin-bottom: clamp(1.25rem, 2.6vw, 2.25rem);
+    user-select: none;
+    pointer-events: none;
+    line-height: 0;
+  }
+  .footer__word svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .footer__word text {
+    font-family: var(--font-display);
+    font-size: 226px;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    fill: rgba(255, 255, 255, 0.015);
+    stroke: rgba(255, 255, 255, 0.16);
+    stroke-width: 1.2;
+    vector-effect: non-scaling-stroke;
+    paint-order: stroke fill;
+  }
+  .footer__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.5rem 0 1.75rem;
+    border-top: 1px solid var(--color-hairline-light);
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.45);
+  }
+  @media (min-width: 640px) {
+    .footer__top {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .footer__top {
+      grid-template-columns: 1.5fr 0.8fr 1fr 1fr;
+      gap: 3rem;
+    }
+    .footer__bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+</style>
