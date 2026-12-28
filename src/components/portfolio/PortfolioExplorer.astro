@@ -21,9 +21,9 @@ interface Props {
 const { projects } = Astro.props;
 
 const filters = [
-  { id: 'all', label: 'Semua', count: projects.length },
-  { id: 'hvac', label: 'HVAC-R & ME', count: projects.filter((p) => p.category === 'hvac').length },
-  { id: 'arsitektur', label: 'Arsitektur & Interior', count: projects.filter((p) => p.category === 'arsitektur').length }
+  { id: 'all', label: 'Semua' },
+  { id: 'hvac', label: 'HVAC-R & ME' },
+  { id: 'arsitektur', label: 'Arsitektur & Interior' }
 ];
 ---
 
@@ -38,12 +38,11 @@ const filters = [
           aria-pressed={i === 0 ? 'true' : 'false'}
         >
           <span>{f.label}</span>
-          <span class="mono explorer__count">{String(f.count).padStart(2, '0')}</span>
         </button>
       ))}
     </div>
     <p class="explorer__status mono" data-explorer-status aria-live="polite">
-      Menampilkan {String(projects.length).padStart(2, '0')} proyek
+      Menampilkan {projects.length} proyek
     </p>
   </div>
 
@@ -78,17 +77,10 @@ const filters = [
     font-size: 0.8125rem;
     background: var(--color-surface-base);
   }
-  .explorer__count {
-    font-size: 0.625rem;
-    opacity: 0.7;
-  }
   .explorer__chip[aria-pressed='true'] {
     background: var(--color-primary-900);
     border-color: var(--color-primary-900);
     color: #ffffff;
-  }
-  .explorer__chip[aria-pressed='true'] .explorer__count {
-    opacity: 0.9;
   }
   .explorer__status {
     font-size: 0.6875rem;
@@ -138,7 +130,7 @@ const filters = [
       });
       chips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.filter === filter)));
       if (status) {
-        status.textContent = `Menampilkan ${String(shown).padStart(2, '0')} proyek`;
+        status.textContent = `Menampilkan ${shown} proyek`;
       }
       if (empty) empty.hidden = shown !== 0;
     };

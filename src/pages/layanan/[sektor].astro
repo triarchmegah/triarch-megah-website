@@ -7,7 +7,7 @@ import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import SplitHeading from '@/components/ui/SplitHeading.astro';
 import ProjectCard from '@/components/portfolio/ProjectCard.astro';
-import { SERVICES, type Service } from '@/data/services';
+import { SERVICES, SERVICE_SCOPE_ICONS, type Service } from '@/data/services';
 import { buildContextMessage, waLink } from '@/lib/wa';
 
 export function getStaticPaths() {
@@ -84,7 +84,7 @@ const crumbs = [
   crumbs={crumbs}
 >
   <PageHero
-    eyebrow={`Layanan ${s.no} — ${s.shortTitle}`}
+    eyebrow={`Layanan — ${s.shortTitle}`}
     lines={HERO_LINES[s.id] ?? [s.title, s.tagline]}
     description={s.description}
     crumbs={[
@@ -108,9 +108,11 @@ const crumbs = [
           <p class="lead sektor-detail__lead" data-reveal="fade">{s.description}</p>
 
           <ol class="detail-scope">
-            {s.scope.map((item, i) => (
+            {s.scope.map((item, si) => (
               <li class="detail-scope__item" data-reveal="fade">
-                <span class="mono detail-scope__no">{String(i + 1).padStart(2, '0')}</span>
+                <span class="detail-scope__icon" aria-hidden="true">
+                  <Icon name={SERVICE_SCOPE_ICONS[s.id]?.[si] ?? 'check'} size={16} stroke={1.8} />
+                </span>
                 <p>{item}</p>
               </li>
             ))}
@@ -139,7 +141,7 @@ const crumbs = [
             </div>
           </div>
           <div class="detail-meta">
-            <span class="mono detail-meta__no">SEKTOR {s.no} / 04</span>
+            <span class="mono detail-meta__no">Sektor Layanan</span>
             <p class="detail-meta__tag">{s.tagline}</p>
             <a href="/layanan" class="link-arrow link-arrow--light detail-meta__all">
               Lihat semua sektor
@@ -183,7 +185,6 @@ const crumbs = [
       <div class="detail-others__grid">
         {others.map((o) => (
           <a href={`/layanan/${o.id}`} class="other-link" data-reveal="fade">
-            <span class="mono other-link__no">{o.no}</span>
             <span class="other-link__text">
               <span class="other-link__title">{o.title}</span>
               <span class="other-link__tag">{o.tagline}</span>
@@ -236,10 +237,15 @@ const crumbs = [
     padding: 1.2rem 0;
     border-bottom: 1px solid var(--color-hairline);
   }
-  .detail-scope__no {
-    padding-top: 0.25rem;
-    font-size: 0.6875rem;
-    letter-spacing: 0.08em;
+  .detail-scope__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9999px;
+    border: 1px solid var(--color-hairline);
+    background: var(--color-surface-muted);
     color: var(--color-accent-600);
   }
   .detail-scope__item p {

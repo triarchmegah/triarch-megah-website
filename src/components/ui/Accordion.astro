@@ -15,7 +15,7 @@ const { items, name = 'faq', class: className = '' } = Astro.props;
   {items.map((item, i) => (
     <details class="accordion__item" name={name} open={i === 0}>
       <summary class="accordion__trigger">
-        <span class="accordion__no mono">{String(i + 1).padStart(2, '0')}</span>
+        <span class="accordion__no mono">{i + 1}</span>
         <span class="accordion__q">{item.q}</span>
         <span class="accordion__icon" aria-hidden="true">
           <span></span>

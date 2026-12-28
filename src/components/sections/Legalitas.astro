@@ -57,7 +57,7 @@ import { SITE } from '@/data/site';
       {SITE.legal.map((row, i) => (
         <div class="legal__fact" data-reveal="fade">
           <dt>
-            <span class="mono legal__fact-no">{String(i + 1).padStart(2, '0')}</span>
+            <span class="mono legal__fact-no">{i + 1}</span>
             <span class="legal__fact-label">{row.label}</span>
           </dt>
           <dd>{row.value}</dd>

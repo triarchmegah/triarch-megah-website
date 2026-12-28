@@ -4,6 +4,7 @@ export interface Founder {
   role: string;
   roleShort: string;
   focus: string;
+  focusAreas: string[];
   image: string;
   imageAlt: string;
   bio: string;
@@ -17,6 +18,7 @@ export const FOUNDERS: Founder[] = [
     role: 'Founder & Chief Executive Officer (CEO)',
     roleShort: 'Founder & CEO',
     focus: 'HVAC-R & MEP Engineering Specialist',
+    focusAreas: ['HVAC-R', 'MEP Engineering', 'Konstruksi Industri'],
     image: '/images/founders/dwiyan-adani.webp',
     imageAlt: 'Dwiyan Adani, Founder & CEO PT TriArch Megah Indonesia',
     bio: 'Memimpin arah strategis korporasi di bidang HVAC-R, MEP Engineering, dan konstruksi industri. Mengarahkan ekspansi bisnis B2B regional Jabodetabek & Ciayumajakuning serta mengawasi operasional penuh perusahaan bersama jajaran direksi.',
@@ -32,6 +34,7 @@ export const FOUNDERS: Founder[] = [
     role: 'Chief Commercial & HR Officer',
     roleShort: 'Chief Commercial & HR Officer',
     focus: 'Commercial Strategy & People',
+    focusAreas: ['Strategi Komersial', 'Pengembangan SDM', 'Kemitraan Strategis'],
     image: '/images/founders/albilizar-rafly-hartana.webp',
     imageAlt: 'Albilizar Rafly Hartana, Chief Commercial & HR Officer PT TriArch Megah Indonesia',
     bio: 'Mengelola strategi pemasaran, operasional komersial bisnis, serta pengembangan sumber daya manusia dan kemitraan strategis.',
@@ -47,6 +50,7 @@ export const FOUNDERS: Founder[] = [
     role: 'Chief Operating Officer',
     roleShort: 'Chief Operating Officer',
     focus: 'Arsitektur, Perancangan 3D & Pengawasan Lapangan',
+    focusAreas: ['Arsitektur', 'Perancangan 3D', 'Pengawasan Lapangan'],
     image: '/images/founders/hafizharauf-anwari.webp',
     imageAlt: 'Hafizharauf Anwari M., Chief Operating Officer PT TriArch Megah Indonesia',
     bio: 'Bertanggung jawab penuh atas divisi perancangan 3D, arsitektur, perencanaan desain, serta manajemen pengawasan lapangan.',

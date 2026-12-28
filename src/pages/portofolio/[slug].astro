@@ -104,7 +104,7 @@ const jsonLd = [
             <div class="pd-gallery__head">
               <p class="eyebrow pd-gallery__label">Dokumentasi</p>
               <span class="mono pd-gallery__count">
-                {String(p.gallery.length).padStart(2, '0')} foto
+                {p.gallery.length} foto
               </span>
             </div>
             <div class="pd-gallery__grid">
@@ -655,7 +655,7 @@ const jsonLd = [
       img.src = shot.src;
       img.alt = shot.alt;
       if (caption) caption.textContent = shot.alt;
-      if (counter) counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(shots.length).padStart(2, '0')}`;
+      if (counter) counter.textContent = `${index + 1} / ${shots.length}`;
     };
     const go = (delta: number) => {
       if (shots.length < 2) return;

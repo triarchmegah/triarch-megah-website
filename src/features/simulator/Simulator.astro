@@ -245,7 +245,6 @@ const waHref = waLink(buildContextMessage('simulasi estimasi proyek PT TriArch M
           tabindex={i === 0 ? 0 : -1}
           data-sim-tab={m}
         >
-          <span class="sim-tab__no mono">{String(i + 1).padStart(2, '0')}</span>
           <span>{MODE_META[m].short}</span>
         </button>
       ))}
@@ -264,7 +263,6 @@ const waHref = waLink(buildContextMessage('simulasi estimasi proyek PT TriArch M
           >
             <div class="sim-panel__head">
               <div>
-                <p class="eyebrow sim-panel__kicker">Mode {String(pi + 1).padStart(2, '0')}</p>
                 <h3 class="h3">{MODE_META[panel.mode].title}</h3>
                 <p class="sim-panel__desc">{MODE_META[panel.mode].description}</p>
               </div>

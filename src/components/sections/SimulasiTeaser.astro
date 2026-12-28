@@ -19,7 +19,7 @@ const modeIcons: Record<string, string> = {
   </div>
   <div class="container-x sim-teaser__inner">
     <div class="sim-teaser__copy">
-      <p class="eyebrow sim-teaser__eyebrow" data-reveal="fade">04 &mdash; Simulasi Estimasi</p>
+      <p class="eyebrow sim-teaser__eyebrow" data-reveal="fade">Simulasi Estimasi</p>
       <SplitHeading
         as="h2"
         class="h2 sim-teaser__title"
@@ -40,10 +40,9 @@ const modeIcons: Record<string, string> = {
     </div>
 
     <ul class="sim-modes" data-reveal="fade">
-      {MODES.map((m, i) => (
+      {MODES.map((m) => (
         <li class="sim-mode">
           <a href={`/simulasi?mode=${m}`} class="sim-mode__link">
-            <span class="mono sim-mode__no">{String(i + 1).padStart(2, '0')}</span>
             <span class="sim-mode__icon"><Icon name={modeIcons[m]} size={20} /></span>
             <span class="sim-mode__body">
               <span class="sim-mode__name">{MODE_META[m].name}</span>
@@ -124,7 +123,7 @@ const modeIcons: Record<string, string> = {
   }
   .sim-mode__link {
     display: grid;
-    grid-template-columns: 2rem 2.75rem 1fr 1.25rem;
+    grid-template-columns: 2.75rem 1fr 1.25rem;
     align-items: center;
     gap: 0.85rem;
     padding: 1.15rem 0.25rem 1.15rem 0;
@@ -137,10 +136,6 @@ const modeIcons: Record<string, string> = {
   .sim-mode__link:hover {
     padding-left: 0.75rem;
     background: rgba(255, 255, 255, 0.05);
-  }
-  .sim-mode__no {
-    font-size: 0.6875rem;
-    color: var(--color-prestige-500);
   }
   .sim-mode__icon {
     display: inline-flex;
@@ -185,7 +180,7 @@ const modeIcons: Record<string, string> = {
       align-items: center;
     }
     .sim-mode__link {
-      grid-template-columns: 2.25rem 2.75rem 1fr 1.25rem;
+      grid-template-columns: 2.75rem 1fr 1.25rem;
       gap: 1rem;
       padding-block: 1.4rem;
     }

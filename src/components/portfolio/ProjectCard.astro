@@ -20,7 +20,7 @@ interface Props {
 }
 
 const { project: p, eager = false } = Astro.props;
-const num = String(p.order).padStart(2, '0');
+const num = String(p.order);
 ---
 
 <article class="pcard" data-category={p.category} data-explorer-item>

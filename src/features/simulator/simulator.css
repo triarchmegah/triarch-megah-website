@@ -62,14 +62,6 @@
   color: #ffffff;
   box-shadow: 0 8px 20px -12px rgba(10, 22, 40, 0.7);
 }
-.sim-tab__no {
-  font-size: 0.625rem;
-  letter-spacing: 0.08em;
-  color: var(--color-accent-600);
-}
-.sim-tab[aria-selected='true'] .sim-tab__no {
-  color: var(--color-prestige-500);
-}
 .sim-tab:hover:not([aria-selected='true']) {
   background: rgba(17, 24, 39, 0.05);
 }
@@ -490,10 +482,6 @@
 .sim-field__label .label {
   margin-bottom: 0;
 }
-.sim-panel__kicker {
-  color: var(--color-accent-600);
-  margin-bottom: 0.5rem;
-}
 .sim-notice,
 .sim-noscript {
   margin-bottom: 1.25rem;
@@ -533,6 +521,16 @@
   .sim-work {
     grid-template-columns: 1.12fr 0.88fr;
     gap: 1.5rem;
+    align-items: stretch;
+  }
+  .sim-panels,
+  .sim-result-col {
+    align-self: stretch;
+  }
+  .sim-panel {
+    position: sticky;
+    top: 6.5rem;
+    align-self: start;
   }
   .sim-result {
     position: sticky;

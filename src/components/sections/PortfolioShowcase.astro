@@ -19,7 +19,7 @@ const { projects } = Astro.props;
   <div class="container-x">
     <div class="portfolio-band__head">
       <div>
-        <p class="eyebrow portfolio-band__eyebrow" data-reveal="fade">03 &mdash; Portofolio</p>
+        <p class="eyebrow portfolio-band__eyebrow" data-reveal="fade">Portofolio</p>
         <SplitHeading
           as="h2"
           class="h2 portfolio-band__title"
@@ -43,7 +43,7 @@ const { projects } = Astro.props;
         {projects.map((p, i) => (
           <li class:list={['pf-row', i === 0 && 'is-active']} data-pf-row={i} data-reveal="fade">
             <a href={`/portofolio/${p.slug}`} class="pf-row__link">
-              <span class="mono pf-row__no">{String(i + 1).padStart(2, '0')}</span>
+              <span class="mono pf-row__no">{i + 1}</span>
               <span class="pf-row__body">
                 <span class="pf-row__title">{p.title}</span>
                 <span class="pf-row__meta">

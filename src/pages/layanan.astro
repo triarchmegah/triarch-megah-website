@@ -5,7 +5,7 @@ import CtaPenutup from '@/components/sections/CtaPenutup.astro';
 import ProcessTimeline from '@/components/sections/ProcessTimeline.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
-import { SERVICES } from '@/data/services';
+import { SERVICES, SERVICE_SCOPE_ICONS } from '@/data/services';
 import { PROCESS_STEPS } from '@/data/about';
 import { buildContextMessage, waLink } from '@/lib/wa';
 
@@ -52,7 +52,6 @@ const icons: Record<string, string> = {
             data-sektor-link={s.id}
             aria-pressed={i === 0 ? 'true' : 'false'}
           >
-            <span class="mono">{s.no}</span>
             <span>{s.shortTitle}</span>
           </button>
         ))}
@@ -77,7 +76,6 @@ const icons: Record<string, string> = {
               loading={i === 0 ? 'eager' : 'lazy'}
               decoding="async"
             />
-            <span class="sektor__no mono">{s.no}</span>
           </div>
 
           <div class="sektor__content">
@@ -91,9 +89,9 @@ const icons: Record<string, string> = {
             <div class="sektor__scope">
               <p class="eyebrow sektor__scope-label">Ruang lingkup</p>
               <ul class="scope">
-                {s.scope.map((item) => (
+                {s.scope.map((item, si) => (
                   <li>
-                    <Icon name="check" size={16} stroke={2} />
+                    <Icon name={SERVICE_SCOPE_ICONS[s.id]?.[si] ?? 'check'} size={17} stroke={1.8} />
                     <span>{item}</span>
                   </li>
                 ))}

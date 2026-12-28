@@ -45,16 +45,18 @@ const {
             <span class="founder-card__shade" aria-hidden="true"></span>
           </div>
 
-          <span class="mono founder-card__no">0{i + 1} / 03</span>
-
           <div class="founder-card__body" id={`founder-body-${f.slug}`}>
             <p class="eyebrow founder-card__eyebrow">Founder Profile</p>
             <h3 class="founder-card__name">{f.name}</h3>
             <p class="founder-card__role">{f.role}</p>
-            <p class="founder-card__focus">
-              <span class="mono">Fokus</span>
-              <span>{f.focus}</span>
-            </p>
+            <div class="founder-card__focus">
+              <p class="mono founder-card__focus-label">Fokus</p>
+              <ul class="founder-card__focus-list">
+                {f.focusAreas.map((area) => (
+                  <li>{area}</li>
+                ))}
+              </ul>
+            </div>
             <p class="founder-card__bio">{f.bio}</p>
             <div class="founder-card__exp">
               <p class="mono founder-card__exp-title">Pengalaman &amp; fokus</p>
@@ -184,24 +186,6 @@ const {
   .founder-card__shade {
     display: none;
   }
-  .founder-card__no {
-    position: absolute;
-    left: 0.9rem;
-    top: 0.9rem;
-    z-index: 4;
-    display: inline-flex;
-    align-items: center;
-    min-width: 2.2rem;
-    height: 1.55rem;
-    padding: 0 0.55rem;
-    border-radius: 9999px;
-    background: rgba(10, 22, 40, 0.68);
-    color: #ffffff;
-    font-size: 0.625rem;
-    letter-spacing: 0.08em;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-  }
   .founder-card__body {
     display: flex;
     flex-direction: column;
@@ -231,37 +215,56 @@ const {
     color: var(--color-ink-2);
   }
   .founder-card__focus {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
+    display: flex;
+    flex-direction: column;
     gap: 0.45rem;
-    max-width: 100%;
+    width: 100%;
     margin-top: 0.85rem;
-    padding: 0.35rem 0.7rem;
-    border: 1px solid var(--color-hairline);
-    border-radius: 9999px;
-    background: var(--color-surface-muted);
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.4;
-    color: var(--color-ink);
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--color-hairline);
   }
-  .founder-card__focus .mono {
+  .founder-card__focus-label {
     font-size: 0.56rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-prestige-500);
+    color: var(--color-ink-2);
+  }
+  .founder-card__focus-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .founder-card__focus-list li {
+    position: relative;
+    padding-left: 0.85rem;
+    font-size: 0.77rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--color-ink);
+  }
+  .founder-card__focus-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.42rem;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-prestige-500);
   }
   .founder-card__bio {
-    margin-top: 0.9rem;
+    margin-top: 0.85rem;
     font-size: 0.875rem;
-    line-height: 1.65;
+    line-height: 1.62;
     color: var(--color-ink-2);
   }
   .founder-card__exp {
     width: 100%;
-    margin-top: 1rem;
-    padding-top: 0.9rem;
+    margin-top: 0.9rem;
+    padding-top: 0.8rem;
     border-top: 1px solid var(--color-hairline);
   }
   .founder-card__exp-title {
@@ -307,7 +310,7 @@ const {
       display: flex;
       align-items: stretch;
       gap: 1rem;
-      height: clamp(540px, 42vw, 600px);
+      height: clamp(580px, 44vw, 640px);
     }
     .founder-card {
       flex: 1 1 0;
@@ -361,9 +364,6 @@ const {
     .founder-card.is-active .founder-card__shade {
       opacity: 0;
     }
-    .founder-card__no {
-      z-index: 5;
-    }
     .founder-card__body {
       position: absolute;
       top: 0;
@@ -372,7 +372,7 @@ const {
       width: 60%;
       justify-content: center;
       overflow-y: auto;
-      padding: clamp(1.5rem, 2.5vw, 2.35rem);
+      padding: clamp(1.3rem, 2.1vw, 2.1rem);
       background: var(--color-surface-base);
       opacity: 0;
       visibility: hidden;

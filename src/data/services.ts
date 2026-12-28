@@ -118,3 +118,11 @@ export const SERVICES: Service[] = [
 
 /** Urutan sektor untuk chatbot (label singkat). */
 export const SERVICE_OPTIONS = SERVICES.map((s) => ({ label: s.shortTitle, value: s.id }));
+
+/** Ikon ruang lingkup per sektor, sejajar dengan urutan `scope`. */
+export const SERVICE_SCOPE_ICONS: Record<string, string[]> = {
+  'konstruksi-sipil': ['building', 'layers', 'clipboard-check', 'calendar'],
+  'arsitektur-interior': ['ruler', 'pen-tool', 'cube'],
+  'hvac-me': ['wind', 'zap', 'layers', 'clipboard-check'],
+  'maintenance-fasilitas': ['building', 'shield-check', 'wrench', 'zap']
+};

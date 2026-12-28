@@ -15,7 +15,7 @@ const icons: Record<string, string> = {
   <div class="container-x">
     <div class="services-band__head">
       <div>
-        <p class="eyebrow services-band__eyebrow" data-reveal="fade">02 &mdash; Layanan</p>
+        <p class="eyebrow services-band__eyebrow" data-reveal="fade">Layanan</p>
         <SplitHeading
           as="h2"
           class="h2 services-band__title"
@@ -54,7 +54,6 @@ const icons: Record<string, string> = {
           <span class="svc-panel__shade" aria-hidden="true"></span>
           <span class="svc-panel__content">
             <span class="svc-panel__top">
-              <span class="mono svc-panel__no">{s.no} / 04</span>
               <span class="svc-panel__icon" aria-hidden="true">
                 <Icon name={icons[s.id] ?? 'layers'} size={20} />
               </span>
@@ -81,7 +80,7 @@ const icons: Record<string, string> = {
 
 <style>
   .services-band {
-    background: var(--color-surface-muted);
+    background: #ffffff;
   }
   .services-band__head {
     display: grid;
@@ -155,7 +154,7 @@ const icons: Record<string, string> = {
   .svc-panel__top {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 1rem;
   }
   .svc-panel__no {

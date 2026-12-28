@@ -21,7 +21,7 @@ import { GALLERY } from '@/data/gallery';
           decoding="async"
         />
         <span class="gallery__overlay" aria-hidden="true">
-          <span class="gallery__num mono">{String(i + 1).padStart(2, '0')}</span>
+          <span class="gallery__num mono">{i + 1}</span>
           <span class="gallery__zoom">Perbesar</span>
         </span>
       </button>
@@ -31,7 +31,7 @@ import { GALLERY } from '@/data/gallery';
   <dialog class="lightbox" data-lightbox aria-label="Galeri dokumentasi">
     <div class="lightbox__inner">
       <div class="lightbox__top">
-        <span class="lightbox__counter mono" data-lb-counter>01 / 12</span>
+        <span class="lightbox__counter mono" data-lb-counter>1 / 12</span>
         <button type="button" class="lightbox__btn lightbox__close" data-lb-close aria-label="Tutup galeri">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
@@ -256,7 +256,7 @@ import { GALLERY } from '@/data/gallery';
       img.width = item.width;
       img.height = item.height;
       if (caption) caption.textContent = item.caption;
-      if (counter) counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+      if (counter) counter.textContent = `${index + 1} / ${items.length}`;
     };
 
     const go = (delta: number) => {

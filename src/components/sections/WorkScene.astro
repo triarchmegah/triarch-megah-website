@@ -2,17 +2,22 @@
 import Icon from '@/components/ui/Icon.astro';
 ---
 
-<section class="work-scene" aria-hidden="true" data-work-scene>
+<section class="work-scene" data-work-scene>
+  <header class="container-x work-scene__head">
+    <p class="eyebrow work-scene__eyebrow">Eksekusi Terintegrasi</p>
+    <h2 class="work-scene__headline">Di balik proyek yang baik, ada tim yang bergerak.</h2>
+    <p class="work-scene__intro">Rencana, material, pengawasan, dan progres lapangan berjalan dalam satu alur kerja.</p>
+  </header>
+
   <div class="work-scene__track">
     <div class="work-scene__sticky">
+      <div class="work-scene__backdrop" aria-hidden="true">
+        <span class="work-scene__glow"></span>
+        <span class="work-scene__ring work-scene__ring--one"></span>
+        <span class="work-scene__ring work-scene__ring--two"></span>
+      </div>
       <div class="container-x work-scene__wrap">
-        <div class="work-scene__backdrop">
-          <span class="work-scene__glow"></span>
-          <span class="work-scene__ring work-scene__ring--one"></span>
-          <span class="work-scene__ring work-scene__ring--two"></span>
-        </div>
-
-        <div class="work-scene__stage" data-work-stage>
+        <div class="work-scene__stage" data-work-stage aria-hidden="true">
           <figure class="work-scene__figure" data-work-figure>
             <picture>
               <source srcset="/images/person-mc.webp" type="image/webp" />
@@ -27,7 +32,7 @@ import Icon from '@/components/ui/Icon.astro';
             </picture>
           </figure>
 
-          <div class="work-scene__card work-scene__card--plan" data-work-card data-tx="-175" data-ty="-52">
+          <div class="work-scene__card work-scene__card--plan" data-work-card data-tx="-175" data-ty="-34">
             <div class="work-scene__card-head">
               <span class="work-scene__icon"><Icon name="layers" size={13} /></span>
               <span class="work-scene__title">Gambar kerja</span>
@@ -37,7 +42,7 @@ import Icon from '@/components/ui/Icon.astro';
             <span class="work-scene__micro">LAYOUT HVAC &middot; REVISI 03</span>
           </div>
 
-          <div class="work-scene__card work-scene__card--material" data-work-card data-tx="-215" data-ty="-22">
+          <div class="work-scene__card work-scene__card--material" data-work-card data-tx="-215" data-ty="-12">
             <div class="work-scene__card-head">
               <span class="work-scene__icon"><Icon name="clipboard-check" size={13} /></span>
               <span class="work-scene__title">Material proyek</span>
@@ -62,7 +67,7 @@ import Icon from '@/components/ui/Icon.astro';
             </ul>
           </div>
 
-          <div class="work-scene__card work-scene__card--schedule" data-work-card data-tx="-195" data-ty="42">
+          <div class="work-scene__card work-scene__card--schedule" data-work-card data-tx="-195" data-ty="-4">
             <div class="work-scene__card-head">
               <span class="work-scene__icon"><Icon name="calendar" size={13} /></span>
               <span class="work-scene__title">Jadwal proyek</span>
@@ -85,7 +90,7 @@ import Icon from '@/components/ui/Icon.astro';
             </div>
           </div>
 
-          <div class="work-scene__card work-scene__card--chat" data-work-card data-tx="-172" data-ty="88">
+          <div class="work-scene__card work-scene__card--chat" data-work-card data-tx="-172" data-ty="-18">
             <div class="work-scene__card-head">
               <span class="work-scene__icon"><Icon name="chat" size={13} /></span>
               <span class="work-scene__title">Koordinasi lapangan</span>
@@ -103,7 +108,7 @@ import Icon from '@/components/ui/Icon.astro';
             </div>
           </div>
 
-          <div class="work-scene__card work-scene__card--progress" data-work-card data-tx="175" data-ty="-52">
+          <div class="work-scene__card work-scene__card--progress" data-work-card data-tx="175" data-ty="-34">
             <div class="work-scene__card-head">
               <span class="work-scene__icon"><Icon name="arrow-up" size={13} /></span>
               <span class="work-scene__title">Progres pekerjaan</span>
@@ -113,7 +118,7 @@ import Icon from '@/components/ui/Icon.astro';
             <div class="work-scene__chart-foot"><span>PEKERJAAN FISIK</span><b>68%</b></div>
           </div>
 
-          <div class="work-scene__card work-scene__card--field" data-work-card data-tx="210" data-ty="-22">
+          <div class="work-scene__card work-scene__card--field" data-work-card data-tx="210" data-ty="-12">
             <div class="work-scene__card-head">
               <span class="work-scene__icon"><Icon name="map-pin" size={13} /></span>
               <span class="work-scene__title">Data lapangan</span>
@@ -124,7 +129,7 @@ import Icon from '@/components/ui/Icon.astro';
             <div class="work-scene__data-line"><span>Material</span><b>Batch 04</b></div>
           </div>
 
-          <div class="work-scene__card work-scene__card--safety" data-work-card data-tx="195" data-ty="42">
+          <div class="work-scene__card work-scene__card--safety" data-work-card data-tx="195" data-ty="-4">
             <div class="work-scene__card-head">
               <span class="work-scene__icon"><Icon name="shield-check" size={13} /></span>
               <span class="work-scene__title">Inspeksi K3</span>
@@ -138,7 +143,7 @@ import Icon from '@/components/ui/Icon.astro';
             <span class="work-scene__micro">0 INSIDEN &middot; 14 HARI</span>
           </div>
 
-          <div class="work-scene__card work-scene__card--site" data-work-card data-tx="172" data-ty="88">
+          <div class="work-scene__card work-scene__card--site" data-work-card data-tx="172" data-ty="-18">
             <div class="work-scene__card-head">
               <span class="work-scene__icon"><Icon name="building" size={13} /></span>
               <span class="work-scene__title">Detail konstruksi</span>
@@ -280,11 +285,13 @@ import Icon from '@/components/ui/Icon.astro';
 
 <style>
   .work-scene {
+    display: none;
     position: relative;
     background: linear-gradient(180deg, var(--color-surface-base) 0%, #f7f9fc 46%, var(--color-surface-muted) 100%);
   }
   .work-scene__track {
     position: relative;
+    margin-top: clamp(-3rem, -3.5vw, -2rem);
   }
   .work-scene__sticky {
     position: relative;
@@ -297,14 +304,44 @@ import Icon from '@/components/ui/Icon.astro';
   .work-scene__wrap {
     position: relative;
     display: flex;
+    align-items: center;
     justify-content: center;
+    width: 100%;
+  }
+  .work-scene__head {
+    position: relative;
+    z-index: 3;
+    padding-top: clamp(4rem, 7vw, 6rem);
+    padding-bottom: clamp(1rem, 1.8vw, 1.5rem);
+    text-align: center;
+  }
+  .work-scene__eyebrow {
+    margin-bottom: 0.6rem;
+    color: var(--color-accent-600);
+  }
+  .work-scene__headline {
+    max-width: 22ch;
+    margin-inline: auto;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--color-primary-900);
+  }
+  .work-scene__intro {
+    margin: 0.65rem auto 0;
+    max-width: 58ch;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--color-ink-2);
   }
   .work-scene__backdrop {
     position: absolute;
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    overflow: hidden;
+    overflow: visible;
   }
   .work-scene__glow {
     position: absolute;
@@ -319,17 +356,19 @@ import Icon from '@/components/ui/Icon.astro';
   .work-scene__ring {
     position: absolute;
     left: 50%;
-    top: 47%;
+    top: 48%;
+    height: 78%;
+    width: auto;
     aspect-ratio: 1;
     border-radius: 50%;
     transform: translate(-50%, -50%);
   }
   .work-scene__ring--one {
-    width: min(74vw, 560px);
+    height: 78%;
     border: 1px solid rgba(10, 22, 40, 0.06);
   }
   .work-scene__ring--two {
-    width: min(56vw, 420px);
+    height: 62%;
     border: 1px dashed rgba(0, 82, 204, 0.1);
   }
   .work-scene__stage {
@@ -765,8 +804,10 @@ import Icon from '@/components/ui/Icon.astro';
     :global(html.js) .work-scene__sticky {
       position: sticky;
       top: 0;
+      box-sizing: border-box;
       height: 100svh;
-      padding: calc(84px + 1rem) 0 1.25rem;
+      padding: calc(84px + 0.25rem) 0 0;
+      align-items: flex-end;
     }
     .work-scene__wrap {
       width: 100%;
@@ -775,7 +816,7 @@ import Icon from '@/components/ui/Icon.astro';
       display: block;
       width: min(100%, 1280px);
       max-width: 1280px;
-      height: clamp(560px, 70vh, 660px);
+      height: clamp(520px, calc(100svh - 230px), 640px);
       margin-inline: auto;
     }
     .work-scene__figure {
@@ -784,7 +825,7 @@ import Icon from '@/components/ui/Icon.astro';
       right: 0;
       bottom: 0;
       z-index: 3;
-      width: clamp(285px, 26vw, 365px);
+      width: clamp(290px, 26vw, 365px);
       margin: 0 auto;
       transform-origin: 50% 38%;
     }
@@ -804,40 +845,40 @@ import Icon from '@/components/ui/Icon.astro';
     }
     .work-scene__card--plan {
       top: 2%;
-      left: 0;
+      left: 6.5%;
     }
     .work-scene__card--material {
       top: 26%;
-      left: 6.5%;
+      left: 12%;
       width: clamp(196px, 16.5vw, 228px);
     }
     .work-scene__card--schedule {
       top: 50%;
-      left: 0.5%;
+      left: 7%;
     }
     .work-scene__card--chat {
-      top: 73%;
-      left: 8%;
+      top: 72%;
+      left: 12.5%;
       width: clamp(202px, 17vw, 236px);
     }
     .work-scene__card--progress {
       top: 1%;
-      right: 0;
+      right: 6.5%;
       width: clamp(204px, 17.4vw, 242px);
     }
     .work-scene__card--field {
       top: 26%;
-      right: 6.5%;
+      right: 12%;
       width: clamp(192px, 16vw, 224px);
     }
     .work-scene__card--safety {
       top: 50%;
-      right: 0.5%;
+      right: 7%;
       width: clamp(196px, 16.5vw, 228px);
     }
     .work-scene__card--site {
-      top: 73%;
-      right: 8%;
+      top: 72%;
+      right: 12.5%;
       width: clamp(202px, 17vw, 236px);
     }
     .work-scene__plan {
@@ -852,16 +893,17 @@ import Icon from '@/components/ui/Icon.astro';
     }
     .work-scene__ring--one {
       top: 48%;
-      width: min(52vw, 600px);
+      height: 78%;
     }
     .work-scene__ring--two {
       top: 48%;
-      width: min(38vw, 440px);
+      height: 62%;
     }
     .work-scene__glow {
       top: 46%;
       width: min(62vw, 860px);
     }
+    .work-scene { display: block; }
   }
   @media (prefers-reduced-motion: reduce) {
     .work-scene__track {
