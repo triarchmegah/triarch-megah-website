@@ -204,6 +204,27 @@ function setup(root: HTMLElement): void {
     });
   });
 
+  /* ---------- Footer wordmark: scroll-linked grayscale tone shift ---------- */
+  const footerWord = document.querySelector<SVGTextElement>('[data-footer-word]');
+  if (footerWord) {
+    const footer = footerWord.closest<HTMLElement>('.site-footer') ?? footerWord;
+    gsap.fromTo(
+      footerWord,
+      { fill: 'rgba(255, 255, 255, 0)', stroke: 'rgba(255, 255, 255, 0.055)' },
+      {
+        fill: 'rgba(255, 255, 255, 0.028)',
+        stroke: 'rgba(255, 255, 255, 0.19)',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: footer,
+          start: 'top 94%',
+          end: 'bottom bottom',
+          scrub: 0.7
+        }
+      }
+    );
+  }
+
   /* ---------- KPI counters (1.8s, power3.out, once) ---------- */
   gsap.utils.toArray<HTMLElement>('[data-counter]').forEach((el) => {
     const target = Number(el.dataset.counter || '0');

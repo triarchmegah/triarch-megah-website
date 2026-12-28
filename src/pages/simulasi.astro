@@ -5,12 +5,9 @@ import CtaPenutup from '@/components/sections/CtaPenutup.astro';
 import Simulator from '@/features/simulator/Simulator.astro';
 import Accordion from '@/components/ui/Accordion.astro';
 import Icon from '@/components/ui/Icon.astro';
-import LineArt from '@/components/ui/LineArt.astro';
 import SplitHeading from '@/components/ui/SplitHeading.astro';
 import { SIM_FAQ } from '@/data/faq';
 import { RATES, MODE_META } from '@/data/rates';
-
-const READ_ART = ['read-1', 'read-2', 'read-3', 'read-4'] as const;
 
 const crumbs = [
   { name: 'Beranda', path: '/' },
@@ -131,16 +128,50 @@ const LIMITS = [
       </div>
       <ol class="read-grid">
         {READ_STEPS.map((step, i) => (
-          <li class="read-card" data-reveal="fade" data-line-group>
-            <div class="read-card__art" aria-hidden="true">
-              <LineArt name={READ_ART[i] ?? 'read-1'} />
-            </div>
+          <li class="read-card" data-reveal="fade" data-step={step.no}>
             <div class="read-card__content">
               <div class="read-card__head">
-                <span class="mono read-card__no">{step.no}</span>
+                <span class="mono read-card__no">{step.no}<span aria-hidden="true"> / 04</span></span>
                 <h3 class="read-card__title">{step.title}</h3>
               </div>
               <p class="read-card__text">{step.text}</p>
+            </div>
+            <div class:list={['read-card__visual', `read-card__visual--${i + 1}`]} aria-hidden="true">
+              {i === 0 && (
+                <div class="read-visual read-visual--range">
+                  <div class="read-visual__window-head"><span></span><span></span><span></span><b>RINGKASAN HASIL</b></div>
+                  <div class="read-visual__window-body">
+                    <span class="read-visual__caption">PERKIRAAN UTAMA</span>
+                    <span class="read-visual__range-title">Rentang estimasi</span>
+                    <div class="read-visual__range-bar"><i></i><i></i><i></i></div>
+                    <div class="read-visual__range-foot"><span>BATAS BAWAH</span><span>BATAS ATAS</span></div>
+                  </div>
+                </div>
+              )}
+              {i === 1 && (
+                <div class="read-visual read-visual--metrics">
+                  <div class="read-visual__metric-head"><span class="read-visual__caption">METRIK PENDUKUNG</span><span class="read-visual__mini-dot"></span></div>
+                  <div class="read-visual__metric-row"><span class="read-visual__metric-icon">↗</span><span><b>Rekomendasi</b><i></i></span><em></em></div>
+                  <div class="read-visual__metric-row"><span class="read-visual__metric-icon">㎡</span><span><b>Tarif per area</b><i></i></span><em></em></div>
+                  <div class="read-visual__metric-row"><span class="read-visual__metric-icon">×</span><span><b>Faktor estimasi</b><i></i></span><em></em></div>
+                </div>
+              )}
+              {i === 2 && (
+                <div class="read-visual read-visual--basis">
+                  <span class="read-visual__caption">ASUMSI &amp; DASAR ACUAN</span>
+                  <div class="read-visual__basis-chip"><span>01</span><b>Standar teknis</b><i>●</i></div>
+                  <div class="read-visual__basis-chip"><span>02</span><b>Data proyek</b><i>●</i></div>
+                  <div class="read-visual__basis-note"><span></span><b>Perlu verifikasi lapangan</b></div>
+                </div>
+              )}
+              {i === 3 && (
+                <div class="read-visual read-visual--share">
+                  <span class="read-visual__caption">SIMULASI TERSIMPAN</span>
+                  <div class="read-visual__code"><span>SIM-</span><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="read-visual__share-row"><b><span>↗</span> Tautan simulasi</b><b><span>↓</span> PNG</b></div>
+                  <div class="read-visual__share-line"></div>
+                </div>
+              )}
             </div>
           </li>
         ))}
@@ -253,85 +284,387 @@ const LIMITS = [
     color: var(--color-ink-2);
   }
   .read-grid {
+    position: relative;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 0.75rem;
     list-style: none;
     margin: 0;
     padding: 0;
   }
   .read-card {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    padding: clamp(1.35rem, 2.4vw, 1.9rem);
+    display: grid;
+    grid-template-rows: auto minmax(150px, 0.8fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    min-height: 420px;
+    overflow: hidden;
+    padding: clamp(1.25rem, 2vw, 1.75rem);
     border: 1px solid var(--color-hairline);
     border-radius: var(--radius-md);
     background: var(--color-surface-base);
     transition:
-      transform var(--duration-base) var(--ease-editorial),
+      transform var(--duration-slow) var(--ease-editorial),
       border-color var(--duration-base) var(--ease-micro),
-      box-shadow var(--duration-base) var(--ease-editorial);
+      background-color var(--duration-base) var(--ease-micro);
+  }
+  .read-card:nth-child(-n + 3)::after {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    top: 53%;
+    right: -0.63rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1px solid rgba(10, 22, 40, 0.14);
+    border-radius: 50%;
+    background: var(--color-surface-base);
+    box-shadow: inset 0 0 0 5px var(--color-surface-base), inset 0 0 0 7px var(--color-accent-600);
+    transition:
+      transform var(--duration-base) var(--ease-editorial),
+      background-color var(--duration-base) var(--ease-micro);
+  }
+  .read-card::before {
+    content: attr(data-step);
+    position: absolute;
+    right: -0.08em;
+    bottom: 0.12em;
+    z-index: 0;
+    color: rgba(10, 22, 40, 0.035);
+    font-family: var(--font-display);
+    font-size: clamp(8rem, 14vw, 12rem);
+    font-weight: 700;
+    line-height: 0.75;
+    letter-spacing: -0.08em;
+    pointer-events: none;
+    transition: transform var(--duration-slow) var(--ease-editorial);
   }
   .read-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(10, 22, 40, 0.22);
-    box-shadow: 0 22px 44px -32px rgba(10, 22, 40, 0.28);
+    transform: translateY(-4px);
+    border-color: rgba(10, 22, 40, 0.2);
+    background-color: var(--color-surface-muted);
   }
-  .read-card__art {
-    width: 132px;
-    color: var(--color-primary-900);
-    transition:
-      color var(--duration-base) var(--ease-micro),
-      transform var(--duration-base) var(--ease-editorial);
+  .read-card:hover::after {
+    transform: scale(1.15);
+    background-color: var(--color-surface-muted);
   }
-  .read-card:hover .read-card__art {
-    color: var(--color-accent-600);
-    transform: translateY(-2px);
+  .read-card:hover::before {
+    transform: translateY(-0.08em);
   }
   .read-card__content {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
+    position: relative;
+    z-index: 1;
     min-width: 0;
+  }
+  .read-card__visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 168px;
+    margin: 0 calc(clamp(1.25rem, 2vw, 1.75rem) * -1) calc(clamp(1.25rem, 2vw, 1.75rem) * -1);
+    padding: 1.1rem clamp(1.25rem, 2vw, 1.75rem) 1.25rem;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 92% 90% at 50% 125%, rgba(0, 82, 204, 0.15), transparent 72%),
+      linear-gradient(180deg, rgba(244, 245, 247, 0.12), rgba(244, 245, 247, 0.86));
+    isolation: isolate;
+  }
+  .read-card__visual::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: -3rem;
+    bottom: -5.8rem;
+    width: 13rem;
+    aspect-ratio: 1;
+    border: 1px solid rgba(0, 82, 204, 0.11);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.34);
+    box-shadow: 0 0 0 1.5rem rgba(255, 255, 255, 0.18), 0 0 0 3rem rgba(255, 255, 255, 0.12);
+    transform: translateY(0) scale(0.92);
+    transition: transform var(--duration-slow) var(--ease-editorial);
+  }
+  .read-card:hover .read-card__visual::before {
+    transform: translateY(-0.4rem) scale(1);
+  }
+  .read-card:nth-child(2) .read-card__visual {
+    background:
+      radial-gradient(ellipse 92% 90% at 50% 125%, rgba(197, 160, 89, 0.2), transparent 72%),
+      linear-gradient(180deg, rgba(244, 245, 247, 0.12), rgba(244, 245, 247, 0.86));
+  }
+  .read-card:nth-child(3) .read-card__visual {
+    background:
+      radial-gradient(ellipse 92% 90% at 50% 125%, rgba(0, 168, 89, 0.15), transparent 72%),
+      linear-gradient(180deg, rgba(244, 245, 247, 0.12), rgba(244, 245, 247, 0.86));
+  }
+  .read-card:nth-child(4) .read-card__visual {
+    background:
+      radial-gradient(ellipse 92% 90% at 50% 125%, rgba(0, 82, 204, 0.1), transparent 72%),
+      linear-gradient(180deg, rgba(244, 245, 247, 0.12), rgba(244, 245, 247, 0.86));
+  }
+  .read-visual {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 230px;
+    padding: 0.9rem;
+    border: 1px solid rgba(17, 24, 39, 0.1);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 12px 30px -22px rgba(10, 22, 40, 0.36);
+    color: var(--color-ink);
+    transform: translateY(0);
+    transition:
+      transform var(--duration-slow) var(--ease-editorial),
+      box-shadow var(--duration-base) var(--ease-editorial);
+  }
+  .read-card:hover .read-visual {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 32px -23px rgba(10, 22, 40, 0.42);
+  }
+  .read-visual__caption {
+    display: block;
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+    opacity: 0.72;
+  }
+  .read-visual__window-head {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .read-visual__window-head > span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(17, 24, 39, 0.2);
+  }
+  .read-visual__window-head b {
+    margin-left: auto;
+    font-size: 0.52rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-ink-2);
+  }
+  .read-visual__window-body {
+    padding-top: 0.65rem;
+  }
+  .read-visual__range-title {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .read-visual__range-bar {
+    display: flex;
+    gap: 3px;
+    height: 7px;
+    margin-top: 0.6rem;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-muted);
+  }
+  .read-visual__range-bar i {
+    flex: 1;
+    background: rgba(0, 82, 204, 0.16);
+  }
+  .read-visual__range-bar i:nth-child(2) {
+    background: var(--color-accent-600);
+    opacity: 0.72;
+    transform: scaleX(0.78);
+    transform-origin: left;
+    transition: transform var(--duration-slow) var(--ease-editorial);
+  }
+  .read-card:hover .read-visual__range-bar i:nth-child(2) {
+    transform: scaleX(1);
+  }
+  .read-visual__range-foot {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.35rem;
+    font-size: 0.48rem;
+    letter-spacing: 0.06em;
+    color: var(--color-ink-2);
+  }
+  .read-visual__metric-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.45rem;
+  }
+  .read-visual__mini-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-energy-500);
+    box-shadow: 0 0 0 4px rgba(0, 168, 89, 0.1);
+  }
+  .read-visual__metric-row {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr 2.5rem;
+    align-items: center;
+    gap: 0.45rem;
+    padding-block: 0.4rem;
+    border-top: 1px solid rgba(17, 24, 39, 0.07);
+  }
+  .read-visual__metric-icon {
+    display: grid;
+    width: 1.2rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: var(--radius-sm);
+    background: rgba(197, 160, 89, 0.14);
+    color: var(--color-primary-900);
+    font-size: 0.65rem;
+  }
+  .read-visual__metric-row > span:nth-child(2) b {
+    display: block;
+    font-size: 0.58rem;
+    font-weight: 500;
+  }
+  .read-visual__metric-row > span:nth-child(2) i {
+    display: block;
+    width: 70%;
+    height: 3px;
+    margin-top: 3px;
+    border-radius: var(--radius-pill);
+    background: rgba(17, 24, 39, 0.09);
+  }
+  .read-visual__metric-row > em {
+    height: 0.4rem;
+    border-radius: var(--radius-pill);
+    background: rgba(0, 82, 204, 0.13);
+  }
+  .read-visual__basis-chip {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr auto;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.45rem;
+    padding: 0.45rem;
+    border: 1px solid rgba(17, 24, 39, 0.08);
+    border-radius: var(--radius-sm);
+    background: rgba(244, 245, 247, 0.62);
+  }
+  .read-visual__basis-chip span {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    color: var(--color-accent-600);
+  }
+  .read-visual__basis-chip b {
+    font-size: 0.62rem;
+    font-weight: 500;
+  }
+  .read-visual__basis-chip i {
+    font-size: 0.48rem;
+    font-style: normal;
+    color: var(--color-energy-500);
+  }
+  .read-visual__basis-note {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+    font-size: 0.57rem;
+    color: var(--color-ink-2);
+  }
+  .read-visual__basis-note span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-prestige-500);
+  }
+  .read-visual__code {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.6rem;
+    padding: 0.55rem 0.6rem;
+    border: 1px solid rgba(17, 24, 39, 0.08);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-muted);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--color-ink-2);
+  }
+  .read-visual__code i {
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 50%;
+    background: rgba(0, 82, 204, 0.4);
+  }
+  .read-visual__code i:nth-of-type(3) {
+    background: var(--color-accent-600);
+  }
+  .read-visual__share-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.35rem;
+    margin-top: 0.55rem;
+  }
+  .read-visual__share-row b {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.55rem;
+    font-weight: 500;
+    color: var(--color-ink-2);
+  }
+  .read-visual__share-row b span {
+    color: var(--color-accent-600);
+  }
+  .read-visual__share-line {
+    height: 1px;
+    margin-top: 0.65rem;
+    background: linear-gradient(90deg, var(--color-accent-600) 0 68%, rgba(17, 24, 39, 0.1) 68%);
+    transform-origin: left;
+    transition: transform var(--duration-slow) var(--ease-editorial);
+  }
+  .read-card:hover .read-visual__share-line {
+    transform: scaleX(1.12);
   }
   .read-card__head {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.65rem;
+    margin-bottom: 0.8rem;
   }
   .read-card__no {
     font-size: 0.6875rem;
     letter-spacing: 0.1em;
     color: var(--color-accent-600);
   }
+  .read-card__no span {
+    color: var(--color-ink-2);
+    opacity: 0.55;
+  }
   .read-card__title {
     font-family: var(--font-display);
-    font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+    font-size: clamp(1.2rem, 1.5vw, 1.45rem);
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.015em;
     color: var(--color-ink);
   }
   .read-card__text {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     line-height: 1.7;
     color: var(--color-ink-2);
   }
+  .read-card:focus-within {
+    outline: 2px solid var(--color-accent-600);
+    outline-offset: 3px;
+  }
   @media (min-width: 768px) {
-    .read-card {
-      flex-direction: row;
-      align-items: flex-start;
-      gap: clamp(1.25rem, 2.4vw, 2rem);
-      padding: clamp(1.5rem, 2.6vw, 2rem);
-    }
-    .read-card__art {
-      width: clamp(122px, 11vw, 152px);
-      flex-shrink: 0;
-    }
-    .read-card__content {
-      padding-top: 0.2rem;
+    .read-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
     }
   }
   @media (min-width: 1024px) {
@@ -339,8 +672,25 @@ const LIMITS = [
       grid-template-columns: 1.2fr 0.8fr;
       gap: 3rem;
     }
+  }
+  @media (min-width: 1280px) {
     .read-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .read-card {
+      min-height: 500px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .read-card,
+    .read-card::before,
+    .read-card::after,
+    .read-card__visual::before,
+    .read-visual,
+    .read-visual__range-bar i:nth-child(2),
+    .read-visual__share-line {
+      transition: none;
     }
   }
 

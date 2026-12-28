@@ -1,0 +1,882 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+---
+
+<section class="work-scene" aria-hidden="true" data-work-scene>
+  <div class="work-scene__track">
+    <div class="work-scene__sticky">
+      <div class="container-x work-scene__wrap">
+        <div class="work-scene__backdrop">
+          <span class="work-scene__glow"></span>
+          <span class="work-scene__ring work-scene__ring--one"></span>
+          <span class="work-scene__ring work-scene__ring--two"></span>
+        </div>
+
+        <div class="work-scene__stage" data-work-stage>
+          <figure class="work-scene__figure" data-work-figure>
+            <picture>
+              <source srcset="/images/person-mc.webp" type="image/webp" />
+              <img
+                src="/images/person-mc.png"
+                alt=""
+                width="1024"
+                height="1536"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </figure>
+
+          <div class="work-scene__card work-scene__card--plan" data-work-card data-tx="-175" data-ty="-52">
+            <div class="work-scene__card-head">
+              <span class="work-scene__icon"><Icon name="layers" size={13} /></span>
+              <span class="work-scene__title">Gambar kerja</span>
+              <span class="work-scene__status"></span>
+            </div>
+            <div class="work-scene__plan"><i></i><i></i><i></i><b></b></div>
+            <span class="work-scene__micro">LAYOUT HVAC &middot; REVISI 03</span>
+          </div>
+
+          <div class="work-scene__card work-scene__card--material" data-work-card data-tx="-215" data-ty="-22">
+            <div class="work-scene__card-head">
+              <span class="work-scene__icon"><Icon name="clipboard-check" size={13} /></span>
+              <span class="work-scene__title">Material proyek</span>
+              <span class="mono work-scene__tag">12 item</span>
+            </div>
+            <ul class="work-scene__list">
+              <li>
+                <span class="work-scene__dot work-scene__dot--ok"></span>
+                <span class="work-scene__item">Ducting &amp; isolasi</span>
+                <b>Siap</b>
+              </li>
+              <li>
+                <span class="work-scene__dot work-scene__dot--ok"></span>
+                <span class="work-scene__item">Unit AHU</span>
+                <b>Terkirim</b>
+              </li>
+              <li>
+                <span class="work-scene__dot work-scene__dot--wait"></span>
+                <span class="work-scene__item">Panel kontrol</span>
+                <b>QC</b>
+              </li>
+            </ul>
+          </div>
+
+          <div class="work-scene__card work-scene__card--schedule" data-work-card data-tx="-195" data-ty="42">
+            <div class="work-scene__card-head">
+              <span class="work-scene__icon"><Icon name="calendar" size={13} /></span>
+              <span class="work-scene__title">Jadwal proyek</span>
+              <span class="mono work-scene__tag">8 minggu</span>
+            </div>
+            <div class="work-scene__gantt">
+              <div class="work-scene__gantt-row">
+                <span>Sipil</span>
+                <div class="work-scene__gantt-track"><i style="--s: 2%; --w: 30%;"></i></div>
+              </div>
+              <div class="work-scene__gantt-row">
+                <span>HVAC</span>
+                <div class="work-scene__gantt-track"><i style="--s: 18%; --w: 44%;"></i></div>
+              </div>
+              <div class="work-scene__gantt-row">
+                <span>TAB</span>
+                <div class="work-scene__gantt-track"><i style="--s: 54%; --w: 26%;"></i></div>
+              </div>
+              <span class="work-scene__gantt-now"></span>
+            </div>
+          </div>
+
+          <div class="work-scene__card work-scene__card--chat" data-work-card data-tx="-172" data-ty="88">
+            <div class="work-scene__card-head">
+              <span class="work-scene__icon"><Icon name="chat" size={13} /></span>
+              <span class="work-scene__title">Koordinasi lapangan</span>
+              <span class="work-scene__status"></span>
+            </div>
+            <div class="work-scene__chat">
+              <div class="work-scene__msg">
+                <span class="work-scene__avatar">RA</span>
+                <p>Instalasi AHU lantai 2 selesai.</p>
+              </div>
+              <div class="work-scene__msg work-scene__msg--out">
+                <p>Siap, lanjut testing besok.</p>
+                <span class="work-scene__avatar work-scene__avatar--blue">DA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-scene__card work-scene__card--progress" data-work-card data-tx="175" data-ty="-52">
+            <div class="work-scene__card-head">
+              <span class="work-scene__icon"><Icon name="arrow-up" size={13} /></span>
+              <span class="work-scene__title">Progres pekerjaan</span>
+              <span class="work-scene__dots">•••</span>
+            </div>
+            <div class="work-scene__chart"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="work-scene__chart-foot"><span>PEKERJAAN FISIK</span><b>68%</b></div>
+          </div>
+
+          <div class="work-scene__card work-scene__card--field" data-work-card data-tx="210" data-ty="-22">
+            <div class="work-scene__card-head">
+              <span class="work-scene__icon"><Icon name="map-pin" size={13} /></span>
+              <span class="work-scene__title">Data lapangan</span>
+              <span class="work-scene__live"><i></i>TERKINI</span>
+            </div>
+            <div class="work-scene__data-line"><span>Area kerja</span><b>1.240 m²</b></div>
+            <div class="work-scene__data-line"><span>Kapasitas</span><b>32 PK</b></div>
+            <div class="work-scene__data-line"><span>Material</span><b>Batch 04</b></div>
+          </div>
+
+          <div class="work-scene__card work-scene__card--safety" data-work-card data-tx="195" data-ty="42">
+            <div class="work-scene__card-head">
+              <span class="work-scene__icon"><Icon name="shield-check" size={13} /></span>
+              <span class="work-scene__title">Inspeksi K3</span>
+              <span class="work-scene__pill">LOLOS</span>
+            </div>
+            <ul class="work-scene__checklist">
+              <li><Icon name="check" size={11} stroke={2.3} /><span>APD &amp; rambu area</span></li>
+              <li><Icon name="check" size={11} stroke={2.3} /><span>Scaffolding aman</span></li>
+              <li><Icon name="check" size={11} stroke={2.3} /><span>Checklist K3 lengkap</span></li>
+            </ul>
+            <span class="work-scene__micro">0 INSIDEN &middot; 14 HARI</span>
+          </div>
+
+          <div class="work-scene__card work-scene__card--site" data-work-card data-tx="172" data-ty="88">
+            <div class="work-scene__card-head">
+              <span class="work-scene__icon"><Icon name="building" size={13} /></span>
+              <span class="work-scene__title">Detail konstruksi</span>
+              <span class="work-scene__arrow">↗</span>
+            </div>
+            <svg class="work-scene__building" viewBox="0 0 190 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 66h151M30 66V29l35-15 35 15v37M100 66V23l35-13 30 13v43" stroke="#0A1628" stroke-width="1.5" />
+              <path d="M42 36h14v13H42zM72 36h14v13H72zM113 32h13v11h-13zM143 32h13v11h-13zM45 66V55h40v11M115 66V51h39v15" stroke="#0052CC" stroke-width="1.5" />
+              <path d="M20 70h149M65 13v53M135 10v56" stroke="#C5A059" stroke-width="1" stroke-dasharray="3 4" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  const scene = document.querySelector<HTMLElement>('[data-work-scene]');
+  if (scene && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const track = scene.querySelector<HTMLElement>('.work-scene__track');
+    const stage = scene.querySelector<HTMLElement>('[data-work-stage]');
+    const figure = scene.querySelector<HTMLElement>('[data-work-figure]');
+    const cards = Array.from(scene.querySelectorAll<HTMLElement>('[data-work-card]'));
+    const bars = Array.from(scene.querySelectorAll<HTMLElement>('.work-scene__chart i'));
+    const rings = Array.from(scene.querySelectorAll<HTMLElement>('.work-scene__ring'));
+
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 1024px)', () => {
+      if (!track || !figure) return;
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: track,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.5,
+          invalidateOnRefresh: true
+        }
+      });
+
+      /* Fase 1 → 2: sketsa monokrom menghangat menjadi warna penuh. */
+      tl.fromTo(
+        figure,
+        { filter: 'grayscale(1) contrast(1.06) brightness(1.05)', scale: 0.95, y: 16 },
+        {
+          filter: 'grayscale(0) contrast(1) brightness(1)',
+          scale: 1,
+          y: 0,
+          duration: 0.4,
+          ease: 'power1.out'
+        },
+        0.08
+      )
+        .fromTo(
+          cards,
+          { filter: 'grayscale(1) contrast(0.97)', opacity: 0.62, y: 22 },
+          {
+            filter: 'grayscale(0) contrast(1)',
+            opacity: 1,
+            y: 0,
+            duration: 0.4,
+            stagger: 0.012,
+            ease: 'power1.out'
+          },
+          0.09
+        )
+        .fromTo(
+          bars,
+          { scaleY: 0.24 },
+          { scaleY: 1, duration: 0.3, stagger: 0.025, ease: 'power2.out' },
+          0.2
+        )
+        .fromTo(
+          rings,
+          { opacity: 0.7, scale: 0.96 },
+          { opacity: 1, scale: 1, duration: 0.38, ease: 'power1.out' },
+          0.08
+        );
+
+      /* Fase 2 → 3: fokus ke karakter, kartu menyebar keluar dan memudar. */
+      tl.to(
+        figure,
+        { scale: 1.28, yPercent: 4.5, duration: 0.28, ease: 'power2.inOut' },
+        0.72
+      )
+        .to(
+          cards,
+          {
+            x: (_, el) => Number((el as HTMLElement).dataset.tx || 0),
+            y: (_, el) => Number((el as HTMLElement).dataset.ty || 0),
+            opacity: 0,
+            duration: 0.26,
+            stagger: 0.004,
+            ease: 'power2.in'
+          },
+          0.72
+        )
+        .to(rings, { scale: 1.16, opacity: 0, duration: 0.26, ease: 'power1.in' }, 0.72);
+    });
+
+    mm.add('(max-width: 1023px)', () => {
+      if (!stage || !figure) return;
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: stage,
+          start: 'top 82%',
+          end: 'center 42%',
+          scrub: 0.5,
+          invalidateOnRefresh: true
+        }
+      });
+      tl.fromTo(
+        figure,
+        { filter: 'grayscale(1) brightness(1.04)', opacity: 0.82 },
+        { filter: 'grayscale(0) brightness(1)', opacity: 1, duration: 0.5, ease: 'power1.out' },
+        0
+      ).fromTo(
+        cards,
+        { filter: 'grayscale(1)', opacity: 0.5, y: 24 },
+        {
+          filter: 'grayscale(0)',
+          opacity: 1,
+          y: 0,
+          duration: 0.5,
+          stagger: 0.028,
+          ease: 'power1.out'
+        },
+        0.04
+      );
+    });
+  }
+</script>
+
+<style>
+  .work-scene {
+    position: relative;
+    background: linear-gradient(180deg, var(--color-surface-base) 0%, #f7f9fc 46%, var(--color-surface-muted) 100%);
+  }
+  .work-scene__track {
+    position: relative;
+  }
+  .work-scene__sticky {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding-block: clamp(2.75rem, 6vw, 4.5rem);
+  }
+  .work-scene__wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .work-scene__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .work-scene__glow {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: min(86vw, 760px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 82, 204, 0.075), rgba(197, 160, 89, 0.035) 40%, transparent 68%);
+    transform: translate(-50%, -50%);
+  }
+  .work-scene__ring {
+    position: absolute;
+    left: 50%;
+    top: 47%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .work-scene__ring--one {
+    width: min(74vw, 560px);
+    border: 1px solid rgba(10, 22, 40, 0.06);
+  }
+  .work-scene__ring--two {
+    width: min(56vw, 420px);
+    border: 1px dashed rgba(0, 82, 204, 0.1);
+  }
+  .work-scene__stage {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 660px;
+    margin-inline: auto;
+  }
+  .work-scene__figure {
+    position: relative;
+    z-index: 3;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: clamp(190px, 54vw, 250px);
+    margin: 0 auto -1.35rem;
+    pointer-events: none;
+  }
+  .work-scene__figure::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: 72%;
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(10, 22, 40, 0.2), transparent 70%);
+    transform: translateX(-50%);
+    filter: blur(4px);
+    z-index: -1;
+  }
+  .work-scene__figure picture {
+    display: block;
+  }
+  .work-scene__figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .work-scene__card {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+    padding: 0.72rem 0.78rem;
+    border: 1px solid rgba(17, 24, 39, 0.09);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 18px 44px -34px rgba(10, 22, 40, 0.35);
+  }
+  .work-scene__card--material,
+  .work-scene__card--chat,
+  .work-scene__card--field,
+  .work-scene__card--site {
+    margin-top: 0.7rem;
+  }
+  .work-scene__card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.38rem;
+    min-width: 0;
+  }
+  .work-scene__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: rgba(0, 82, 204, 0.09);
+    color: var(--color-accent-600);
+  }
+  .work-scene__title {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.22;
+    color: var(--color-ink);
+  }
+  .work-scene__status {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--color-energy-500);
+    box-shadow: 0 0 0 3px rgba(0, 168, 89, 0.12);
+  }
+  .work-scene__tag {
+    flex-shrink: 0;
+    font-size: 0.48rem;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-2);
+  }
+  .work-scene__dots {
+    flex-shrink: 0;
+    margin-left: auto;
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    color: rgba(17, 24, 39, 0.28);
+  }
+  .work-scene__arrow {
+    flex-shrink: 0;
+    margin-left: auto;
+    font-size: 0.65rem;
+    color: var(--color-ink-2);
+  }
+  .work-scene__micro {
+    display: block;
+    margin-top: 0.42rem;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.47rem;
+    letter-spacing: 0.07em;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-ink-2);
+  }
+  .work-scene__plan {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    height: 48px;
+    margin-block: 0.55rem;
+    padding: 0.45rem;
+    overflow: hidden;
+    border: 1px solid rgba(0, 82, 204, 0.12);
+    border-radius: 6px;
+    background:
+      linear-gradient(rgba(0, 82, 204, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 82, 204, 0.06) 1px, transparent 1px),
+      #fbfcfe;
+    background-size: 12px 12px;
+  }
+  .work-scene__plan i {
+    width: 20px;
+    height: 28px;
+    border: 1px solid rgba(0, 82, 204, 0.65);
+  }
+  .work-scene__plan i:nth-child(2) {
+    width: 36px;
+    height: 36px;
+    border-color: rgba(197, 160, 89, 0.9);
+  }
+  .work-scene__plan i:nth-child(3) {
+    width: 25px;
+    height: 21px;
+  }
+  .work-scene__plan b {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-accent-600);
+    transform: translate(-50%, -50%);
+  }
+  .work-scene__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    margin: 0.55rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .work-scene__list li {
+    display: grid;
+    grid-template-columns: 6px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.56rem;
+    line-height: 1.35;
+    color: var(--color-ink-2);
+  }
+  .work-scene__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #c7ccd6;
+  }
+  .work-scene__dot--ok {
+    background: var(--color-energy-500);
+  }
+  .work-scene__dot--wait {
+    background: var(--color-prestige-500);
+  }
+  .work-scene__item {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .work-scene__list b {
+    font-size: 0.52rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-ink);
+  }
+  .work-scene__gantt {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+    margin-top: 0.58rem;
+    padding-right: 0.15rem;
+  }
+  .work-scene__gantt-row {
+    display: grid;
+    grid-template-columns: 2.15rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.02em;
+    color: var(--color-ink-2);
+  }
+  .work-scene__gantt-track {
+    position: relative;
+    height: 7px;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: rgba(10, 22, 40, 0.055);
+  }
+  .work-scene__gantt-track i {
+    position: absolute;
+    left: var(--s);
+    top: 0;
+    bottom: 0;
+    width: var(--w);
+    border-radius: 9999px;
+    background: rgba(0, 82, 204, 0.32);
+  }
+  .work-scene__gantt-row:nth-child(2) i {
+    background: var(--color-accent-600);
+  }
+  .work-scene__gantt-row:nth-child(3) i {
+    background: rgba(197, 160, 89, 0.72);
+  }
+  .work-scene__gantt-now {
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    left: 63%;
+    width: 1px;
+    background: var(--color-primary-900);
+    opacity: 0.35;
+  }
+  .work-scene__chat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: 0.58rem;
+  }
+  .work-scene__msg {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+  .work-scene__msg p {
+    max-width: 82%;
+    margin: 0;
+    padding: 0.32rem 0.48rem;
+    border-radius: 8px 8px 8px 3px;
+    background: var(--color-surface-muted);
+    font-size: 0.56rem;
+    line-height: 1.38;
+    color: var(--color-ink);
+  }
+  .work-scene__msg--out {
+    justify-content: flex-end;
+  }
+  .work-scene__msg--out p {
+    border-radius: 8px 8px 3px 8px;
+    background: rgba(0, 82, 204, 0.1);
+    text-align: right;
+    color: #0a315c;
+  }
+  .work-scene__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(197, 160, 89, 0.24);
+    font-family: var(--font-mono);
+    font-size: 0.4rem;
+    font-weight: 600;
+    color: #7a5b1e;
+  }
+  .work-scene__avatar--blue {
+    background: rgba(0, 82, 204, 0.14);
+    color: var(--color-accent-600);
+  }
+  .work-scene__chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.38rem;
+    height: 48px;
+    margin-top: 0.55rem;
+    padding: 0 0.18rem 0.25rem;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .work-scene__chart i {
+    flex: 1;
+    height: 35%;
+    border-radius: 3px 3px 0 0;
+    background: rgba(0, 82, 204, 0.2);
+    transform-origin: bottom;
+  }
+  .work-scene__chart i:nth-child(2) {
+    height: 55%;
+  }
+  .work-scene__chart i:nth-child(3) {
+    height: 44%;
+  }
+  .work-scene__chart i:nth-child(4) {
+    height: 72%;
+    background: rgba(0, 82, 204, 0.42);
+  }
+  .work-scene__chart i:nth-child(5) {
+    height: 61%;
+  }
+  .work-scene__chart i:nth-child(6) {
+    height: 88%;
+    background: var(--color-accent-600);
+  }
+  .work-scene__chart-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.46rem;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-2);
+  }
+  .work-scene__chart-foot b {
+    color: var(--color-accent-600);
+  }
+  .work-scene__live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    flex-shrink: 0;
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.46rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--color-energy-500);
+  }
+  .work-scene__live i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .work-scene__data-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+    padding-top: 0.38rem;
+    border-top: 1px solid rgba(17, 24, 39, 0.07);
+    font-size: 0.56rem;
+    line-height: 1.35;
+    color: var(--color-ink-2);
+  }
+  .work-scene__data-line b {
+    font-family: var(--font-mono);
+    font-size: 0.51rem;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+  .work-scene__pill {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 0.16rem 0.4rem;
+    border-radius: 9999px;
+    background: rgba(0, 168, 89, 0.12);
+    font-family: var(--font-mono);
+    font-size: 0.43rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #05603a;
+  }
+  .work-scene__checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 0.26rem;
+    margin: 0.55rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .work-scene__checklist li {
+    display: flex;
+    align-items: center;
+    gap: 0.32rem;
+    font-size: 0.55rem;
+    line-height: 1.35;
+    color: var(--color-ink-2);
+  }
+  .work-scene__checklist :global(svg) {
+    flex-shrink: 0;
+    color: var(--color-energy-500);
+  }
+  .work-scene__building {
+    display: block;
+    width: 100%;
+    height: 62px;
+    margin-top: 0.42rem;
+  }
+  @media (min-width: 640px) {
+    .work-scene__stage {
+      max-width: 620px;
+    }
+  }
+  @media (min-width: 1024px) {
+    :global(html.js) .work-scene__track {
+      height: 215svh;
+    }
+    :global(html.js) .work-scene__sticky {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      padding: calc(84px + 1rem) 0 1.25rem;
+    }
+    .work-scene__wrap {
+      width: 100%;
+    }
+    .work-scene__stage {
+      display: block;
+      width: min(100%, 1280px);
+      max-width: 1280px;
+      height: clamp(560px, 70vh, 660px);
+      margin-inline: auto;
+    }
+    .work-scene__figure {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      width: clamp(285px, 26vw, 365px);
+      margin: 0 auto;
+      transform-origin: 50% 38%;
+    }
+    .work-scene__card {
+      position: absolute;
+      width: clamp(194px, 17vw, 238px);
+      margin-top: 0;
+      padding: 0.78rem 0.9rem;
+      background: rgba(255, 255, 255, 0.94);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 22px 50px -38px rgba(10, 22, 40, 0.42);
+      will-change: transform, opacity, filter;
+    }
+    .work-scene__title {
+      font-size: 0.75rem;
+    }
+    .work-scene__card--plan {
+      top: 2%;
+      left: 0;
+    }
+    .work-scene__card--material {
+      top: 26%;
+      left: 6.5%;
+      width: clamp(196px, 16.5vw, 228px);
+    }
+    .work-scene__card--schedule {
+      top: 50%;
+      left: 0.5%;
+    }
+    .work-scene__card--chat {
+      top: 73%;
+      left: 8%;
+      width: clamp(202px, 17vw, 236px);
+    }
+    .work-scene__card--progress {
+      top: 1%;
+      right: 0;
+      width: clamp(204px, 17.4vw, 242px);
+    }
+    .work-scene__card--field {
+      top: 26%;
+      right: 6.5%;
+      width: clamp(192px, 16vw, 224px);
+    }
+    .work-scene__card--safety {
+      top: 50%;
+      right: 0.5%;
+      width: clamp(196px, 16.5vw, 228px);
+    }
+    .work-scene__card--site {
+      top: 73%;
+      right: 8%;
+      width: clamp(202px, 17vw, 236px);
+    }
+    .work-scene__plan {
+      height: 56px;
+      margin-block: 0.6rem;
+    }
+    .work-scene__chart {
+      height: 54px;
+    }
+    .work-scene__building {
+      height: 68px;
+    }
+    .work-scene__ring--one {
+      top: 48%;
+      width: min(52vw, 600px);
+    }
+    .work-scene__ring--two {
+      top: 48%;
+      width: min(38vw, 440px);
+    }
+    .work-scene__glow {
+      top: 46%;
+      width: min(62vw, 860px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .work-scene__track {
+      height: auto !important;
+    }
+    .work-scene__sticky {
+      position: static !important;
+      height: auto !important;
+      padding-block: clamp(2.75rem, 6vw, 4.5rem) !important;
+    }
+    .work-scene__card,
+    .work-scene__figure {
+      filter: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>

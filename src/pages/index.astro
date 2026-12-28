@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/sections/Hero.astro';
 import ProfileKpi from '@/components/sections/ProfileKpi.astro';
+import WorkScene from '@/components/sections/WorkScene.astro';
 import ServicesGrid from '@/components/sections/ServicesGrid.astro';
 import PortfolioShowcase from '@/components/sections/PortfolioShowcase.astro';
 import PrismaGrid from '@/components/sections/PrismaGrid.astro';
@@ -30,6 +31,7 @@ const projects = (await getCollection('portfolio'))
 >
   <Hero />
   <ProfileKpi />
+  <WorkScene />
   <ServicesGrid />
   <PortfolioShowcase projects={projects} />
   <PrismaGrid />

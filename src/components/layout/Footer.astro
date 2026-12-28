@@ -61,7 +61,7 @@ const waHref = waLink(buildContextMessage('kebutuhan proyek saya'));
 
     <div class="footer__word" aria-hidden="true">
       <svg viewBox="0 0 1000 190" preserveAspectRatio="xMidYMid meet" focusable="false" role="presentation">
-        <text x="500" y="178" text-anchor="middle" textLength="984" lengthAdjust="spacing">TRIARCH</text>
+        <text x="500" y="178" text-anchor="middle" textLength="984" lengthAdjust="spacing" data-footer-word>TRIARCH</text>
       </svg>
     </div>
 
@@ -185,6 +185,12 @@ const waHref = waLink(buildContextMessage('kebutuhan proyek saya'));
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .footer__word text {
+      fill: rgba(255, 255, 255, 0.015);
+      stroke: rgba(255, 255, 255, 0.16);
     }
   }
 </style>
